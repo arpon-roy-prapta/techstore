@@ -46,3 +46,48 @@ export type Category = {
   slug: string;
   children: { id: string; name: string; slug: string }[];
 };
+
+// ---------------- Catalog ----------------
+
+// A product as shown in a grid card
+export type ProductCard = {
+  id: string;
+  title: string;
+  slug: string;
+  brand: string;
+  image: string | null;
+  imageAlt: string;
+  price: number; // regular price of the cheapest variant
+  salePrice: number | null; // discounted price, if on sale
+  discountPercent: number;
+  rating: number;
+  reviewCount: number;
+  stock: number; // total of all variants
+  hasVariants: boolean;
+};
+
+export type Pagination = { page: number; limit: number; total: number; totalPages: number };
+
+export type FilterOption = { value: string; count: number };
+
+export type SpecFilter = {
+  key: string;
+  label: string;
+  type: "number" | "text" | "boolean";
+  unit: string | null;
+  options: FilterOption[];
+};
+
+// GET /api/products/filters
+export type FilterOptions = {
+  category: {
+    name: string;
+    slug: string;
+    description: string | null;
+    parent: { name: string; slug: string } | null;
+    children: { id: string; name: string; slug: string }[];
+  } | null;
+  brands: { name: string; slug: string; count: number }[];
+  price: { min: number; max: number };
+  specs: SpecFilter[];
+};

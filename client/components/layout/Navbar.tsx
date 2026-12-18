@@ -2,40 +2,24 @@
 
 // Top navigation bar: logo, search, categories menu, cart and account menu.
 // On small screens the menus move into a slide-down panel (hamburger button).
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronDown, Cpu, LayoutGrid, LogOut, Menu, Search, ShoppingCart, User as UserIcon, X } from "lucide-react";
+import { ChevronDown, Cpu, LayoutGrid, LogOut, Menu, ShoppingCart, User as UserIcon, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
 import type { Category } from "@/lib/types";
 import { accountLinks } from "./navLinks";
 import { useClickOutside } from "./useClickOutside";
+import SearchBox from "./SearchBox";
 
 // ---------------- Search ----------------
+// The search box reads ?q= from the URL, so it needs a Suspense boundary.
 function SearchBar({ onSearch }: { onSearch?: () => void }) {
-  const router = useRouter();
-  const [query, setQuery] = useState("");
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const q = query.trim();
-    router.push(q ? `/products?q=${encodeURIComponent(q)}` : "/products");
-    onSearch?.();
-  }
-
   return (
-    <form onSubmit={handleSubmit} role="search" className="relative w-full">
-      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-      <input
-        type="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search phones, laptops, GPUs..."
-        aria-label="Search products"
-        className="w-full rounded-full border border-zinc-300 bg-zinc-50 py-2 pl-9 pr-4 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
-      />
-    </form>
+    <Suspense fallback={<div className="h-9 w-full rounded-full border border-zinc-300 bg-zinc-50" />}>
+      <SearchBox onSearch={onSearch} />
+    </Suspense>
   );
 }
 

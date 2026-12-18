@@ -16,6 +16,11 @@ export const publicUserSelect = {
   sellerProfile: { select: { id: true, storeName: true, slug: true, status: true } },
 } as const;
 
+// Active user by id, or null (used by GET /api/auth/me)
+export function findPublicUser(userId: string) {
+  return prisma.user.findFirst({ where: { id: userId, isActive: true }, select: publicUserSelect });
+}
+
 export async function getPublicUser(userId: string) {
   const user = await prisma.user.findUnique({ where: { id: userId }, select: publicUserSelect });
   if (!user) throw new AppError(404, "User not found.");

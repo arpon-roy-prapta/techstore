@@ -43,6 +43,16 @@ All demo accounts use the password `Test@1234`:
 - Pages are protected by `client/proxy.ts` (fast redirect) and `client/components/RequireRole.tsx`.
 - Login is rate-limited: 5 failed attempts per email per 15 minutes.
 
+## Catalog, search and filters in short
+
+- `GET /api/products` lists products. Every filter is a URL parameter, so a filtered page can be shared:
+  `q`, `category`, `brand` (comma list), `minPrice`, `maxPrice`, `rating`, `inStock=1`, `onSale=1`,
+  `sort` (newest, price_asc, price_desc, rating), `page`, and spec filters `f_<key>=a,b`
+  (for example `/products?category=laptops&f_ram_gb=16`).
+- Which spec filters a category has is set by its `specFields` in `server/prisma/seed-data/catalog.ts`.
+- `GET /api/products/filters` gives the options and counts for the sidebar, `GET /api/products/suggest`
+  feeds the navbar search box, and `GET /api/home` feeds the home page (both cached for 60 seconds).
+
 ## Scripts (run from the root)
 
 | Command | What it does |

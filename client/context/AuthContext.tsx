@@ -7,7 +7,7 @@
 // On page load it asks the API "who am I?" (GET /api/auth/me). The login
 // cookie itself is httpOnly, so JavaScript never sees the token.
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { api, ApiError } from "@/lib/api";
+import { api } from "@/lib/api";
 import type { User } from "@/lib/types";
 
 type RegisterData = { name: string; email: string; password: string; phone?: string };
@@ -27,13 +27,8 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 // Asks the API who is logged in; null means "nobody"
 async function fetchMe(): Promise<User | null> {
-  try {
-    const { user } = await api<{ user: User }>("/auth/me");
-    return user;
-  } catch (error) {
-    if (error instanceof ApiError && error.status === 401) return null;
-    throw error;
-  }
+  const { user } = await api<{ user: User | null }>("/auth/me");
+  return user;
 }
 
 async function fetchCartCount(user: User | null): Promise<number> {

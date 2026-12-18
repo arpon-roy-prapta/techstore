@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Cpu, Mail, MapPin, Phone } from "lucide-react";
+import ApiStatus from "@/components/ApiStatus";
 
 const shopLinks = [
   { href: "/products?category=phones", label: "Phones" },
@@ -70,8 +71,9 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-zinc-100 py-4 text-center text-xs text-zinc-400">
-        © 2026 TechStore. A university project.
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 border-t border-zinc-100 px-4 py-4 text-xs text-zinc-400 sm:flex-row">
+        <span>© 2026 TechStore. A university project.</span>
+        <ApiStatus />
       </div>
     </footer>
   );

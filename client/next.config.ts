@@ -14,6 +14,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Product images come from these hosts; Next.js resizes them and serves
+  // modern formats (WebP/AVIF) so pages load fast.
+  images: {
+    remotePatterns: [
+      // Demo placeholder images (the text is in the query string, so any search is allowed)
+      { protocol: "https", hostname: "placehold.co", pathname: "/**" },
+      // Real product photos uploaded by sellers
+      { protocol: "https", hostname: "res.cloudinary.com", pathname: "/**", search: "" },
+    ],
+  },
   // The browser always calls /api/... on the website's own address, and
   // Next.js forwards it to the Express API. Because the API then looks like
   // the same site, the login cookie works safely with sameSite "lax", and

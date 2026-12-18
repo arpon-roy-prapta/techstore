@@ -35,6 +35,7 @@ async function loadCart(userId: string) {
           price: true,
           discountPrice: true,
           stock: true,
+          productId: true,
           product: {
             select: {
               title: true,
@@ -159,6 +160,7 @@ export async function pay(userId: string, input: PayInput) {
             items: {
               create: sellerLines.map((l) => ({
                 variantId: l.variant.id,
+                productId: l.variant.productId,
                 title: l.variant.product.title,
                 variantName: l.variant.name,
                 sku: l.variant.sku,

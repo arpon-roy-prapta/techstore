@@ -339,6 +339,7 @@ async function main() {
       const v = p.variants[line.variant ?? 0];
       return {
         variantId: v.id,
+        productId: p.id,
         title: line.title,
         variantName: v.name,
         sku: v.sku,
@@ -453,11 +454,12 @@ async function main() {
   // -------------------------------------------------------------------
   // 6. Reviews, then update each product's cached rating
   // -------------------------------------------------------------------
+  // (customer@test.com received the Corsair RAM but has not reviewed it yet,
+  // so the demo can show writing a review)
   console.log("6/8 Creating reviews...");
   const reviews: { user: (typeof customers)[number]; title: string; rating: number; heading: string; comment: string }[] = [
     { user: customer, title: "AMD Ryzen 7 7800X3D Processor", rating: 5, heading: "Gaming beast", comment: "Huge FPS jump over my old CPU and it runs cool." },
     { user: customer, title: "ASUS TUF GAMING B650-PLUS WIFI Motherboard", rating: 4, heading: "Solid board", comment: "Easy BIOS update and stable. First boot took a while for memory training." },
-    { user: customer, title: "Corsair Vengeance DDR5 6000MHz Desktop RAM", rating: 5, heading: "EXPO works", comment: "Enabled EXPO and it ran at 6000 straight away." },
     { user: customer, title: "Logitech G502 HERO Gaming Mouse", rating: 5, heading: "Comfortable", comment: "Great grip and lots of buttons." },
     { user: customer2, title: "Apple iPhone 16", rating: 5, heading: "Love it", comment: "Battery lasts all day and the camera is excellent." },
     { user: customer2, title: "AMD Ryzen 7 7800X3D Processor", rating: 4, heading: "Fast but pricey", comment: "Amazing in games, a bit expensive." },

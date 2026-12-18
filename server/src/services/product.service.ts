@@ -5,6 +5,7 @@ import { prisma } from "../utils/prisma.js";
 import { AppError } from "../utils/AppError.js";
 import { cached } from "../utils/cache.js";
 import { buildSpecRows } from "../utils/specs.js";
+import { verifiedBuyers } from "./review.service.js";
 import type { ProductQuery } from "../validators/product.schemas.js";
 
 // ---------------------------------------------------------------------
@@ -455,13 +456,28 @@ export async function getReviews(slug: string, page: number) {
       orderBy: [{ createdAt: "desc" }, { id: "asc" }],
       skip: (page - 1) * limit,
       take: limit,
-      select: { id: true, rating: true, title: true, comment: true, createdAt: true, user: { select: { name: true } } },
+      select: {
+        id: true,
+        rating: true,
+        title: true,
+        comment: true,
+        createdAt: true,
+        userId: true,
+        user: { select: { name: true } },
+      },
     }),
   ]);
 
+  // "Verified purchase": the reviewer has a delivered order with this product
+  const verified = await verifiedBuyers(product.id, rows.map((r) => r.userId));
+
   return {
     // Only first name + initial of the reviewer is shown, e.g. "Rahim K."
-    reviews: rows.map(({ user, ...r }) => ({ ...r, author: shortName(user.name) })),
+    reviews: rows.map(({ user, userId, ...r }) => ({
+      ...r,
+      author: shortName(user.name),
+      verified: verified.has(userId),
+    })),
     pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
   };
 }

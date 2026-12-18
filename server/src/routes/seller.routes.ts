@@ -11,6 +11,7 @@ import { sellerApplicationSchema } from "../validators/seller.schemas.js";
 import { productSchema, stockSchema } from "../validators/sellerProduct.schemas.js";
 import { seller as orders } from "../controllers/order.controller.js";
 import { statusUpdateSchema } from "../validators/order.schemas.js";
+import { salesStats } from "../controllers/sellerStats.controller.js";
 
 const router = Router();
 
@@ -23,6 +24,7 @@ router.post("/apply", requireRole("CUSTOMER"), validateBody(sellerApplicationSch
 const seller = requireRole("SELLER");
 
 router.get("/dashboard", seller, products.dashboard);
+router.get("/stats", seller, salesStats); // sales numbers + 30-day chart
 router.get("/form-options", seller, products.formOptions);
 router.get("/products", seller, products.list);
 router.post("/products", seller, validateBody(productSchema), products.create);

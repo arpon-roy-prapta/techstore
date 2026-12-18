@@ -1,17 +1,30 @@
 "use client";
 
-// Seller dashboard: product counts and the items that need restocking.
+// Seller dashboard: sales numbers, a 30-day sales chart, best sellers,
+// product counts and the items that need restocking.
 import Link from "next/link";
-import { AlertTriangle, Boxes, Eye, EyeOff, PackageX, PackagePlus } from "lucide-react";
+import { AlertTriangle, Boxes, Clock, Eye, EyeOff, PackageX, PackagePlus, ShoppingBag, TrendingUp, Truck } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useApi } from "@/lib/useApi";
+import { formatPrice } from "@/lib/format";
 import type { SellerDashboard } from "@/lib/types";
 import StockBadge from "@/components/seller/StockBadge";
+import StatCard from "@/components/stats/StatCard";
+import SalesChart, { type DayPoint } from "@/components/stats/SalesChart";
+import BestSellers, { type BestSeller } from "@/components/stats/BestSellers";
 import { Alert, Button } from "@/components/ui";
+
+type SellerStats = {
+  totals: { sales: number; orders: number; pending: number; toShip: number };
+  bestSellers: BestSeller[];
+  chart: DayPoint[];
+};
 
 export default function SellerDashboardPage() {
   const { user } = useAuth();
   const { data, error, reload } = useApi<SellerDashboard>("/seller/dashboard");
+  const stats = useApi<SellerStats>("/seller/stats");
+  const totals = stats.data?.totals;
 
   const cards = data
     ? [
@@ -47,6 +60,33 @@ export default function SellerDashboardPage() {
         </div>
       )}
 
+      {/* Sales (cancelled orders and delivery fees are not counted) */}
+      {stats.error && <Alert type="error">{stats.error}</Alert>}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {totals ? (
+          <>
+            <StatCard label="Total sales" value={formatPrice(totals.sales)} icon={TrendingUp} color="text-green-700 bg-green-50" hint="All time, without delivery fees" />
+            <StatCard label="Orders" value={totals.orders} icon={ShoppingBag} color="text-blue-600 bg-blue-50" href="/seller/orders" hint="Not counting cancelled" />
+            <StatCard label="Pending orders" value={totals.pending} icon={Clock} color="text-amber-700 bg-amber-50" href="/seller/orders?status=PENDING" hint="Waiting for you to confirm" />
+            <StatCard label="To pack or ship" value={totals.toShip} icon={Truck} color="text-purple-700 bg-purple-50" href="/seller/orders?status=CONFIRMED" hint="Confirmed or packed" />
+          </>
+        ) : (
+          !stats.error && Array.from({ length: 4 }, (_, i) => <div key={i} className="h-36 animate-pulse rounded-2xl bg-zinc-100" />)
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 gap-4">
+        <section className="rounded-2xl border border-zinc-200 bg-white p-5">
+          <h2 className="mb-2 font-semibold text-zinc-900">Sales, last 30 days</h2>
+          {stats.data ? <SalesChart data={stats.data.chart} /> : <div className="h-60 animate-pulse rounded-xl bg-zinc-100" />}
+        </section>
+        <section className="rounded-2xl border border-zinc-200 bg-white p-5">
+          <h2 className="mb-4 font-semibold text-zinc-900">Best-selling products</h2>
+          {stats.data ? <BestSellers items={stats.data.bestSellers} /> : <div className="h-60 animate-pulse rounded-xl bg-zinc-100" />}
+        </section>
+      </div>
+
+      <h2 className="pt-2 font-semibold text-zinc-900">Products and stock</h2>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {data
           ? cards.map(({ label, value, icon: Icon, color, href }) => (

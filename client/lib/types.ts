@@ -136,6 +136,7 @@ export type Review = {
   comment: string | null;
   createdAt: string;
   author: string;
+  verified: boolean; // reviewer received this product in a delivered order
 };
 
 // ---- Compare page ----

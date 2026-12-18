@@ -18,6 +18,8 @@ export function accountLinks(user: User | null): NavLink[] {
       { href: "/admin/orders", label: "All orders" },
       { href: "/admin/messages", label: "Support inbox" },
       { href: "/admin/sellers", label: "Seller approvals" },
+      { href: "/admin/users", label: "Users" },
+      { href: "/admin/catalog", label: "Categories & brands" },
       { href: "/account", label: "My profile" },
     ];
   }

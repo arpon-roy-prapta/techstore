@@ -21,6 +21,7 @@ type AuthContextValue = {
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   refreshCart: () => Promise<void>;
+  setCartCount: (count: number) => void; // set the badge directly when the API already returned the count
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -84,6 +85,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async refreshCart() {
       setCartCount(await fetchCartCount(user));
     },
+    setCartCount,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

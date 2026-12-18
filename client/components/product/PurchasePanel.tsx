@@ -19,7 +19,7 @@ type Notice = { type: "success" | "error" | "info"; text: React.ReactNode } | nu
 
 export default function PurchasePanel({ product, variant }: { product: ProductDetail; variant: Variant }) {
   const router = useRouter();
-  const { user, refreshCart } = useAuth();
+  const { user, setCartCount } = useAuth();
   const [quantity, setQuantity] = useState(1);
   const [busy, setBusy] = useState<"cart" | "buy" | "wish" | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
@@ -55,8 +55,11 @@ export default function PurchasePanel({ product, variant }: { product: ProductDe
     setBusy(goToCart ? "buy" : "cart");
     setNotice(null);
     try {
-      await api("/cart/items", { method: "POST", body: { variantId: variant.id, quantity: qty } });
-      await refreshCart(); // update the badge in the navbar
+      const { count } = await api<{ count: number }>("/cart/items", {
+        method: "POST",
+        body: { variantId: variant.id, quantity: qty },
+      });
+      setCartCount(count); // update the badge in the navbar straight away
       if (goToCart) {
         router.push("/cart");
         return;

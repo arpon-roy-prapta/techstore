@@ -238,3 +238,44 @@ export type SellerDashboard = {
   stats: { products: number; active: number; hidden: number; lowStock: number; outOfStock: number };
   lowStockItems: { id: string; sku: string; name: string; stock: number; product: { id: string; title: string } }[];
 };
+// ---------------- Cart and wishlist ----------------
+
+export type CartItem = {
+  id: string;
+  quantity: number;
+  maxQuantity: number; // stock, capped at 10 per item
+  available: boolean;
+  problem: string | null; // e.g. "Only 2 left. Please lower the quantity."
+  variant: { id: string; name: string; sku: string };
+  product: { id: string; title: string; slug: string; image: string | null; seller: string };
+  price: number;
+  salePrice: number | null;
+  lineTotal: number;
+};
+
+export type CartSummary = {
+  itemCount: number;
+  subtotal: number;
+  discount: number;
+  delivery: number;
+  total: number;
+  freeDeliveryAbove: number;
+  amountForFreeDelivery: number;
+};
+
+export type Cart = { items: CartItem[]; summary: CartSummary; canCheckout: boolean };
+
+export type WishlistItem = {
+  id: string;
+  title: string;
+  slug: string;
+  brand: string;
+  image: string | null;
+  price: number;
+  salePrice: number | null;
+  hasVariants: boolean;
+  rating: number;
+  reviewCount: number;
+  inStock: boolean;
+  available: boolean;
+};

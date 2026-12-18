@@ -26,6 +26,7 @@ export function accountLinks(user: User | null): NavLink[] {
       { href: "/seller/products", label: "My products" },
       { href: "/seller/stock", label: "Stock" },
       { href: "/orders", label: "My orders" },
+      { href: "/wishlist", label: "Wishlist" },
       { href: "/account", label: "My profile" },
     ];
   }
@@ -34,6 +35,7 @@ export function accountLinks(user: User | null): NavLink[] {
   const links: NavLink[] = [
     { href: "/account", label: "My profile" },
     { href: "/orders", label: "My orders" },
+    { href: "/wishlist", label: "Wishlist" },
   ];
   const status = user.sellerProfile?.status;
   if (status === "PENDING") links.push({ href: "/account/become-seller", label: "Seller application (pending)" });

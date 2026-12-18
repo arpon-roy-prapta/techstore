@@ -12,6 +12,8 @@ const rules: { prefix: string; roles: string[] }[] = [
   { prefix: "/seller", roles: ["SELLER"] },
   { prefix: "/account", roles: ["CUSTOMER", "SELLER", "ADMIN"] },
   { prefix: "/orders", roles: ["CUSTOMER", "SELLER", "ADMIN"] },
+  { prefix: "/cart", roles: ["CUSTOMER", "SELLER"] }, // admins don't shop
+  { prefix: "/wishlist", roles: ["CUSTOMER", "SELLER"] },
 ];
 
 // Reads the (unverified) payload of a JWT: { sub, role, exp }
@@ -55,5 +57,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/seller/:path*", "/account/:path*", "/orders/:path*", "/login", "/register"],
+  matcher: ["/admin/:path*", "/seller/:path*", "/account/:path*", "/orders/:path*", "/cart", "/wishlist", "/login", "/register"],
 };

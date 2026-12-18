@@ -13,7 +13,7 @@ const links = [
   { href: "/seller/products", label: "Products", icon: Boxes },
   { href: "/seller/products/new", label: "Add product", icon: PackagePlus },
   { href: "/seller/stock", label: "Stock", icon: Warehouse },
-  { href: "/seller/orders", label: "Orders", icon: ClipboardList, soon: true },
+  { href: "/seller/orders", label: "Orders", icon: ClipboardList },
   { href: "/seller/messages", label: "Messages", icon: MessageSquare, soon: true },
 ];
 

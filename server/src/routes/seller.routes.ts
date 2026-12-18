@@ -9,6 +9,8 @@ import { validateBody } from "../middleware/validate.js";
 import { imageUpload } from "../middleware/upload.js";
 import { sellerApplicationSchema } from "../validators/seller.schemas.js";
 import { productSchema, stockSchema } from "../validators/sellerProduct.schemas.js";
+import { seller as orders } from "../controllers/order.controller.js";
+import { statusUpdateSchema } from "../validators/order.schemas.js";
 
 const router = Router();
 
@@ -30,5 +32,10 @@ router.delete("/products/:id", seller, products.remove);
 router.get("/stock", seller, products.stock);
 router.patch("/variants/:id/stock", seller, validateBody(stockSchema), products.updateStock);
 router.post("/uploads", seller, imageUpload, products.upload);
+
+// Orders for this seller's shop
+router.get("/orders", seller, orders.list);
+router.get("/orders/:id", seller, orders.getOne);
+router.patch("/orders/:id/status", seller, validateBody(statusUpdateSchema), orders.updateStatus);
 
 export default router;

@@ -63,8 +63,8 @@ function Confirmation() {
           >
             <Download className="h-4 w-4" /> Download invoice (PDF)
           </a>
-          <Link href="/products" className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50">
-            Continue shopping
+          <Link href="/orders" className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50">
+            Track my orders
           </Link>
         </div>
       </div>

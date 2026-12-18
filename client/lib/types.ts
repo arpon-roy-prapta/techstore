@@ -315,3 +315,62 @@ export type CheckoutSummary = {
   total: number;
   shippingFee: number;
 };
+
+// ---------------- Orders ----------------
+
+export type OrderStatus = "PENDING" | "CONFIRMED" | "PACKED" | "SHIPPED" | "DELIVERED" | "CANCELLED";
+
+export type OrderRow = {
+  id: string;
+  orderNumber: string;
+  status: OrderStatus;
+  total: number;
+  createdAt: string;
+  seller: string;
+  customer: string;
+  paymentMethod: PaymentMethodKey | null;
+  paymentStatus: string | null;
+  items: { title: string; quantity: number; imageUrl: string | null }[];
+  itemCount: number;
+};
+
+export type OrderList = {
+  orders: OrderRow[];
+  statusCounts: Partial<Record<OrderStatus, number>>;
+  pagination: { page: number; pageSize: number; total: number; totalPages: number };
+};
+
+export type OrderDetail = {
+  id: string;
+  orderNumber: string;
+  checkoutId: string;
+  status: OrderStatus;
+  createdAt: string;
+  subtotal: number;
+  shippingFee: number;
+  total: number;
+  seller: { storeName: string; phone: string | null };
+  customer: { name: string; email?: string; phone?: string | null };
+  address: Omit<Address, "id" | "isDefault">;
+  payment: {
+    method: PaymentMethodKey;
+    status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+    transactionId: string | null;
+    amount: number;
+    paidAt: string | null;
+  } | null;
+  items: {
+    id: string;
+    title: string;
+    variantName: string;
+    sku: string;
+    imageUrl: string | null;
+    unitPrice: number;
+    quantity: number;
+    lineTotal: number;
+    productSlug: string | null;
+  }[];
+  history: { id: string; status: OrderStatus; note: string | null; createdAt: string; by: string | null }[];
+  nextStatuses: OrderStatus[];
+  canCancel: boolean;
+};

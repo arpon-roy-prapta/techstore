@@ -37,7 +37,7 @@ export default function ConfirmDialog({ title, confirmLabel, loading, onConfirm,
             <h2 id="confirm-title" className="font-semibold text-zinc-900">
               {title}
             </h2>
-            <p className="mt-1 text-sm text-zinc-600">{children}</p>
+            <div className="mt-1 text-sm text-zinc-600">{children}</div>
           </div>
         </div>
         <div className="mt-6 flex justify-end gap-2">

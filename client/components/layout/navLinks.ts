@@ -15,6 +15,7 @@ export function accountLinks(user: User | null): NavLink[] {
   if (user.role === "ADMIN") {
     return [
       { href: "/admin", label: "Admin dashboard" },
+      { href: "/admin/orders", label: "All orders" },
       { href: "/admin/sellers", label: "Seller approvals" },
       { href: "/account", label: "My profile" },
     ];
@@ -25,6 +26,7 @@ export function accountLinks(user: User | null): NavLink[] {
       { href: "/seller", label: "Seller dashboard" },
       { href: "/seller/products", label: "My products" },
       { href: "/seller/stock", label: "Stock" },
+      { href: "/seller/orders", label: "Shop orders" },
       { href: "/orders", label: "My orders" },
       { href: "/wishlist", label: "Wishlist" },
       { href: "/account", label: "My profile" },

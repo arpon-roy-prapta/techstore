@@ -1,5 +1,9 @@
 # TechStore
 
+
+TechStore is live: https://techstore-nine-opal.vercel.app
+
+
 An electronics marketplace (phones, laptops, PC parts, accessories) built as a university project.
 Approved sellers list products, customers buy them, and an admin runs the platform and acts as customer support.
 The planned headline feature is a **Smart PC Builder** (see [Project status](#project-status)).

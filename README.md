@@ -1,0 +1,31 @@
+# TechStore
+
+Electronics e-commerce platform (university project) with a **Smart PC Builder**.
+
+- `client/`: Next.js (App Router) + TypeScript + Tailwind CSS, port 3000
+- `server/`: Express + TypeScript + Socket.io + Prisma (PostgreSQL on Neon), port 5000
+
+## First-time setup
+
+1. Create `server/.env` from `server/.env.example` (Neon `DATABASE_URL` and `DIRECT_URL`).
+2. Optional: create `client/.env.local` from `client/.env.example`.
+3. From the project root:
+
+```powershell
+npm install
+npm run db:migrate
+npm run dev
+```
+
+Open http://localhost:3000. The status card should say **API online, Database: connected**.
+
+## Scripts (run from the root)
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the API and the website together |
+| `npm run dev:server` | Starts only the API (http://localhost:5000) |
+| `npm run dev:client` | Starts only the website (http://localhost:3000) |
+| `npm run db:migrate` | Applies schema changes to the database |
+| `npm run db:studio` | Opens Prisma Studio to browse the tables |
+| `npm run build` | Production build of both apps |

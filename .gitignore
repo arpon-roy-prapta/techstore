@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Secrets: never commit environment files (examples are fine)
+.env
+.env.*
+!.env.example
+
+# Build output
+.next/
+out/
+dist/
+build/
+server/src/generated/
+
+# Logs and misc
+*.log
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+coverage/

@@ -1,0 +1,521 @@
+// =====================================================================
+// TechStore database schema (Prisma ORM 7 + PostgreSQL on Neon)
+//
+// Reading guide:
+//   - Each "model" becomes one table. @@map("...") sets the real table name.
+//   - "?" after a type means the column is optional (can be NULL).
+//   - @relation lines connect tables through foreign keys.
+//   - @@index lines make common searches/filters fast.
+//   - Money uses Decimal(10, 2) so prices never get floating-point errors.
+// =====================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  // Generated files import each other with ".js", like the rest of our ESM code
+  importFileExtension = "js"
+}
+
+// The connection URL lives in prisma.config.ts (Prisma 7 style), not here.
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------
+// Enums: fixed lists of allowed values
+// ---------------------------------------------------------------------
+
+enum Role {
+  CUSTOMER
+  SELLER
+  ADMIN
+}
+
+enum SellerStatus {
+  PENDING // applied, waiting for admin
+  APPROVED // can list products
+  REJECTED
+  SUSPENDED
+}
+
+// Pending -> Confirmed -> Packed -> Shipped -> Delivered, or Cancelled
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PACKED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+// Payments are simulated: a mock card gateway or Cash on Delivery
+enum PaymentMethod {
+  MOCK_CARD
+  CASH_ON_DELIVERY
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+// The 7 slots of the Smart PC Builder
+enum PcSlot {
+  CPU
+  MOTHERBOARD
+  RAM
+  GPU
+  STORAGE
+  PSU
+  CASE
+}
+
+// ---------------------------------------------------------------------
+// Users and accounts
+// ---------------------------------------------------------------------
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String // bcrypt hash, never the real password
+  name         String
+  phone        String?
+  avatarUrl    String?
+  role         Role     @default(CUSTOMER)
+  isActive     Boolean  @default(true) // admin can block a user
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  addresses     Address[]
+  sellerProfile SellerProfile?
+  reviews       Review[]
+  cart          Cart?
+  wishlist      WishlistItem[]
+  orders        Order[]              @relation("CustomerOrders")
+  statusChanges OrderStatusHistory[]
+  pcBuilds      PcBuild[]
+
+  // Chat: a user can be the customer side or the seller/support side
+  customerConversations Conversation[] @relation("ConversationCustomer")
+  supportConversations  Conversation[] @relation("ConversationSupport")
+  messagesSent          Message[]
+
+  @@index([role])
+  @@map("users")
+}
+
+model Address {
+  id         String   @id @default(cuid())
+  userId     String
+  fullName   String
+  phone      String
+  line1      String
+  line2      String?
+  city       String
+  state      String?
+  postalCode String
+  country    String   @default("Bangladesh")
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+model SellerProfile {
+  id          String       @id @default(cuid())
+  userId      String       @unique // one profile per seller user
+  storeName   String
+  slug        String       @unique // used in URLs, e.g. /stores/gadget-hub
+  description String?
+  logoUrl     String?
+  phone       String?
+  status      SellerStatus @default(PENDING)
+  approvedAt  DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  products Product[]
+  orders   Order[]
+
+  @@index([status])
+  @@map("seller_profiles")
+}
+
+// ---------------------------------------------------------------------
+// Catalog
+// ---------------------------------------------------------------------
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  imageUrl    String?
+  parentId    String? // NULL = top-level category (e.g. "PC Components")
+  // Which spec filters this category shows, e.g. [{"key":"ram_gb","label":"RAM","type":"number"}]
+  specFields  Json?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryTree")
+  products Product[]
+
+  @@index([parentId])
+  @@map("categories")
+}
+
+model Brand {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  logoUrl   String?
+  createdAt DateTime @default(now())
+
+  products Product[]
+
+  @@map("brands")
+}
+
+model Product {
+  id             String  @id @default(cuid())
+  sellerId       String
+  categoryId     String
+  brandId        String
+  title          String
+  slug           String  @unique
+  model          String // manufacturer model, e.g. "ROG Strix G16"
+  description    String
+  warrantyMonths Int     @default(0)
+  // Category-specific specs, e.g. laptop: {"cpu":"i7-13650HX","ram_gb":16,"storage_gb":512}
+  specs          Json    @default("{}")
+  isActive       Boolean @default(true) // seller/admin can hide a product
+
+  // Cached values (updated when variants/reviews change) so filters & sorting stay fast
+  minPrice    Decimal @default(0) @db.Decimal(10, 2)
+  avgRating   Float   @default(0)
+  reviewCount Int     @default(0)
+
+  // ---- PC Builder compatibility fields (NULL for non-PC-part products) ----
+  pcSlot               PcSlot? // which builder slot this part fits
+  socket               String? // CPU + motherboard, e.g. "AM5", "LGA1700"
+  ramType              String? // RAM + motherboard, e.g. "DDR5"
+  formFactor           String? // motherboard size, e.g. "ATX", "Micro-ATX"
+  tdpWatts             Int? // power draw of CPU / GPU
+  gpuLengthMm          Int? // GPU card length
+  psuWatts             Int? // power supply capacity
+  caseMaxGpuMm         Int? // longest GPU the case fits
+  supportedFormFactors String[] // case: which motherboard sizes fit
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  seller   SellerProfile @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  category Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand    Brand         @relation(fields: [brandId], references: [id], onDelete: Restrict)
+
+  variants      ProductVariant[]
+  images        ProductImage[]
+  reviews       Review[]
+  wishlistedBy  WishlistItem[]
+  conversations Conversation[]
+  pcBuildItems  PcBuildItem[]
+
+  @@index([sellerId])
+  @@index([categoryId])
+  @@index([brandId])
+  @@index([minPrice])
+  @@index([avgRating])
+  @@index([isActive, createdAt])
+  @@index([pcSlot, socket])
+  @@index([pcSlot, ramType])
+  @@index([pcSlot, formFactor])
+  @@map("products")
+}
+
+// Every product has at least one variant. Price and stock live here.
+model ProductVariant {
+  id            String   @id @default(cuid())
+  productId     String
+  sku           String   @unique
+  name          String // e.g. "Black / 256GB" or "Default"
+  color         String?
+  storage       String? // e.g. "256GB"
+  price         Decimal  @db.Decimal(10, 2)
+  discountPrice Decimal? @db.Decimal(10, 2) // sale price, if any
+  stock         Int      @default(0)
+  isDefault     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  cartItems  CartItem[]
+  orderItems OrderItem[]
+
+  @@index([productId])
+  @@map("product_variants")
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  url       String // Cloudinary URL
+  publicId  String? // Cloudinary id, needed to delete the image later
+  altText   String?
+  position  Int      @default(0) // display order; 0 = main image
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, position])
+  @@map("product_images")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  userId    String
+  rating    Int // 1 to 5 (checked by Zod in the API)
+  title     String?
+  comment   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, userId]) // one review per customer per product
+  @@index([productId, createdAt])
+  @@map("reviews")
+}
+
+// ---------------------------------------------------------------------
+// Cart and wishlist
+// ---------------------------------------------------------------------
+
+model Cart {
+  id        String   @id @default(cuid())
+  userId    String   @unique // one cart per user
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items CartItem[]
+
+  @@map("carts")
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  cartId    String
+  variantId String
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  cart    Cart           @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  variant ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, variantId]) // adding the same item again just raises quantity
+  @@map("cart_items")
+}
+
+// One row = one product saved by one user
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([productId])
+  @@map("wishlists")
+}
+
+// ---------------------------------------------------------------------
+// Orders and payments
+// Checkout splits the cart into ONE ORDER PER SELLER. Orders created in
+// the same checkout share the same checkoutId.
+// ---------------------------------------------------------------------
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique // human friendly, e.g. "TS-20261219-0001"
+  checkoutId  String // groups the orders of one checkout
+  customerId  String
+  sellerId    String
+  status      OrderStatus @default(PENDING)
+
+  subtotal    Decimal @db.Decimal(10, 2)
+  shippingFee Decimal @default(0) @db.Decimal(10, 2)
+  total       Decimal @db.Decimal(10, 2)
+
+  // Copy of the shipping address at the time of ordering
+  shipFullName   String
+  shipPhone      String
+  shipLine1      String
+  shipLine2      String?
+  shipCity       String
+  shipState      String?
+  shipPostalCode String
+  shipCountry    String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customer      User                 @relation("CustomerOrders", fields: [customerId], references: [id], onDelete: Restrict)
+  seller        SellerProfile        @relation(fields: [sellerId], references: [id], onDelete: Restrict)
+  items         OrderItem[]
+  payment       Payment?
+  statusHistory OrderStatusHistory[]
+  conversations Conversation[]
+
+  @@index([customerId, createdAt])
+  @@index([sellerId, status])
+  @@index([status])
+  @@index([checkoutId])
+  @@map("orders")
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  variantId   String?
+  // Snapshot of the product at purchase time (prices can change later)
+  title       String
+  variantName String
+  sku         String
+  imageUrl    String?
+  unitPrice   Decimal @db.Decimal(10, 2)
+  quantity    Int
+  lineTotal   Decimal @db.Decimal(10, 2)
+
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([variantId])
+  @@map("order_items")
+}
+
+// Never stores card numbers: only method, transaction ID, amount and status.
+model Payment {
+  id            String        @id @default(cuid())
+  orderId       String        @unique
+  method        PaymentMethod
+  status        PaymentStatus @default(PENDING)
+  transactionId String?       @unique // from the mock gateway
+  amount        Decimal       @db.Decimal(10, 2)
+  paidAt        DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@map("payments")
+}
+
+// Timeline of an order: one row each time the status changes
+model OrderStatusHistory {
+  id          String      @id @default(cuid())
+  orderId     String
+  status      OrderStatus
+  note        String?
+  changedById String? // who changed it (seller/admin); NULL = system
+  createdAt   DateTime    @default(now())
+
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  changedBy User? @relation(fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+  @@map("order_status_history")
+}
+
+// ---------------------------------------------------------------------
+// Messaging (Socket.io real-time chat)
+// A conversation is between a customer and either a seller or admin support.
+// ---------------------------------------------------------------------
+
+model Conversation {
+  id            String   @id @default(cuid())
+  customerId    String
+  supportUserId String? // seller's user or admin; NULL = waiting for any admin
+  isSupport     Boolean  @default(false) // true = customer support chat with admin
+  subject       String?
+  productId     String? // optional: chat about a product
+  orderId       String? // optional: chat about an order
+  lastMessageAt DateTime @default(now())
+  createdAt     DateTime @default(now())
+
+  customer    User      @relation("ConversationCustomer", fields: [customerId], references: [id], onDelete: Cascade)
+  supportUser User?     @relation("ConversationSupport", fields: [supportUserId], references: [id], onDelete: SetNull)
+  product     Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
+  order       Order?    @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  messages    Message[]
+
+  @@index([customerId, lastMessageAt])
+  @@index([supportUserId, lastMessageAt])
+  @@index([isSupport, lastMessageAt])
+  @@map("conversations")
+}
+
+model Message {
+  id             String    @id @default(cuid())
+  conversationId String
+  senderId       String
+  body           String
+  readAt         DateTime? // NULL = not read yet
+  createdAt      DateTime  @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+  @@map("messages")
+}
+
+// ---------------------------------------------------------------------
+// Smart PC Builder (headline feature)
+// ---------------------------------------------------------------------
+
+model PcBuild {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String   @default("My Build")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items PcBuildItem[]
+
+  @@index([userId])
+  @@map("pc_builds")
+}
+
+model PcBuildItem {
+  id        String @id @default(cuid())
+  buildId   String
+  slot      PcSlot
+  productId String
+  quantity  Int    @default(1) // e.g. 2 RAM sticks
+
+  build   PcBuild @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([buildId, slot]) // one part per slot
+  @@index([productId])
+  @@map("pc_build_items")
+}

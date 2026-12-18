@@ -1,0 +1,32 @@
+# Render Blueprint (optional): creates the API web service from this file.
+# Same settings as the manual steps in DEPLOYMENT.md. Secrets are NOT stored here;
+# Render asks for the "sync: false" values when you create the Blueprint.
+services:
+  - type: web
+    name: techstore-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build:render -w server
+    startCommand: npm run start -w server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "2"
+      - key: JWT_EXPIRES_DAYS
+        value: "7"
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false

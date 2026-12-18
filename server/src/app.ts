@@ -11,8 +11,8 @@ import { apiLimiter } from "./middleware/rateLimit.js";
 export const app = express();
 
 // The API sits behind a proxy (Next.js rewrites locally, Render in production).
-// Trust the first proxy so req.ip and req.secure are correct.
-app.set("trust proxy", 1);
+// Trust the proxies in front of us (TRUST_PROXY of them) so req.ip and req.secure are correct.
+app.set("trust proxy", env.TRUST_PROXY);
 
 app.disable("x-powered-by"); // do not advertise "Express" to attackers
 app.use(helmet()); // secure HTTP headers (CSP, HSTS, no-sniff, frame protection, ...)

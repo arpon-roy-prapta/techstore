@@ -19,6 +19,21 @@ npm run dev
 
 Open http://localhost:3000. The status card should say **API online, Database: connected**.
 
+## Demo data
+
+`npm run db:seed` loads 80 products (phones, laptops, PC parts, accessories), 15 brands,
+categories with subcategories, sample orders, reviews, chats and a saved PC build.
+All demo accounts use the password `Test@1234`:
+
+| Email | Role |
+| --- | --- |
+| admin@test.com | Admin / customer support |
+| seller@test.com | Seller "TechHub BD" (PC parts) |
+| seller2@test.com | Seller "Gadget Galaxy" (phones, accessories) |
+| seller3@test.com | Seller "Laptop Point" (laptops) |
+| customer@test.com | Customer with orders, reviews, wishlist, cart and a PC build |
+| customer2@test.com, customer3@test.com | Extra customers |
+
 ## Scripts (run from the root)
 
 | Command | What it does |
@@ -28,4 +43,5 @@ Open http://localhost:3000. The status card should say **API online, Database: c
 | `npm run dev:client` | Starts only the website (http://localhost:3000) |
 | `npm run db:migrate` | Applies schema changes to the database |
 | `npm run db:studio` | Opens Prisma Studio to browse the tables |
+| `npm run db:seed` | Wipes the database and loads demo data (safe to re-run) |
 | `npm run build` | Production build of both apps |

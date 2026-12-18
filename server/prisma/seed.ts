@@ -10,7 +10,8 @@
 //   seller2@test.com    seller "Gadget Galaxy" (phones, accessories)
 //   seller3@test.com    seller "Laptop Point" (laptops)
 //   customer@test.com   customer with orders, reviews, a PC build and chats
-//   customer2@test.com, customer3@test.com  extra customers (reviews, orders)
+//   customer2@test.com  customer with a PENDING seller application (admin can approve it)
+//   customer3@test.com  extra customer (reviews, orders)
 // =====================================================================
 import "dotenv/config";
 import bcrypt from "bcryptjs";
@@ -118,6 +119,7 @@ async function main() {
             slug: s.slug,
             description: s.description,
             phone: s.phone,
+            address: s.address,
             logoUrl: placeholderImage(s.storeName, "cases", 200),
             status: "APPROVED",
             approvedAt: daysAgo(90),
@@ -156,6 +158,19 @@ async function main() {
     ),
   );
   const [customer, customer2, customer3] = customers;
+
+  // A pending "Become a seller" application, so the admin approval flow can be tested
+  await prisma.sellerProfile.create({
+    data: {
+      userId: customer2.id,
+      storeName: "Farhana's Gadget Corner",
+      slug: "farhanas-gadget-corner",
+      description: "Phone cases, chargers and small gadgets.",
+      phone: customer2.phone,
+      address: "Shop 9, Afmi Plaza, Panchlaish, Chattogram 4203",
+      status: "PENDING",
+    },
+  });
 
   // A second (office) address for the main demo customer
   await prisma.address.create({

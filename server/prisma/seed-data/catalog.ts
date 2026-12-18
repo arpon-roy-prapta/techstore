@@ -172,6 +172,7 @@ export const sellers = [
     slug: "techhub-bd",
     description: "PC components specialist in Dhaka: CPUs, GPUs, motherboards and more.",
     phone: "01711000001",
+    address: "Shop 4-12, Multiplan Center, New Elephant Road, Dhaka 1205",
   },
   {
     key: "gadget",
@@ -181,6 +182,7 @@ export const sellers = [
     slug: "gadget-galaxy",
     description: "Official-warranty phones and accessories.",
     phone: "01711000002",
+    address: "Level 3, Bashundhara City, Panthapath, Dhaka 1215",
   },
   {
     key: "laptop",
@@ -190,6 +192,7 @@ export const sellers = [
     slug: "laptop-point",
     description: "Gaming and everyday laptops with brand warranty.",
     phone: "01711000003",
+    address: "Shop 21, IDB Bhaban, Agargaon, Dhaka 1207",
   },
 ] as const;
 

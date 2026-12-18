@@ -9,6 +9,10 @@ import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
 export const app = express();
 
+// The API sits behind a proxy (Next.js rewrites locally, Render in production).
+// Trust the first proxy so req.ip and req.secure are correct.
+app.set("trust proxy", 1);
+
 app.use(helmet()); // secure HTTP headers
 app.use(cors({ origin: env.CLIENT_URL, credentials: true })); // only our client, with cookies
 app.use(express.json({ limit: "1mb" })); // read JSON bodies

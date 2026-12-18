@@ -1,0 +1,40 @@
+// The account menu links for each role, used by the desktop dropdown and
+// the mobile menu so both always show the same links.
+import type { User } from "@/lib/types";
+
+export type NavLink = { href: string; label: string };
+
+export function accountLinks(user: User | null): NavLink[] {
+  if (!user) {
+    return [
+      { href: "/login", label: "Log in" },
+      { href: "/register", label: "Create account" },
+    ];
+  }
+
+  if (user.role === "ADMIN") {
+    return [
+      { href: "/admin", label: "Admin dashboard" },
+      { href: "/admin/sellers", label: "Seller approvals" },
+      { href: "/account", label: "My profile" },
+    ];
+  }
+
+  if (user.role === "SELLER") {
+    return [
+      { href: "/seller", label: "Seller dashboard" },
+      { href: "/orders", label: "My orders" },
+      { href: "/account", label: "My profile" },
+    ];
+  }
+
+  // Customer
+  const links: NavLink[] = [
+    { href: "/account", label: "My profile" },
+    { href: "/orders", label: "My orders" },
+  ];
+  const status = user.sellerProfile?.status;
+  if (status === "PENDING") links.push({ href: "/account/become-seller", label: "Seller application (pending)" });
+  else links.push({ href: "/account/become-seller", label: "Become a seller" });
+  return links;
+}

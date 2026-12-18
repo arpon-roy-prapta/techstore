@@ -32,7 +32,16 @@ All demo accounts use the password `Test@1234`:
 | seller2@test.com | Seller "Gadget Galaxy" (phones, accessories) |
 | seller3@test.com | Seller "Laptop Point" (laptops) |
 | customer@test.com | Customer with orders, reviews, wishlist, cart and a PC build |
-| customer2@test.com, customer3@test.com | Extra customers |
+| customer2@test.com | Customer with a pending "Become a seller" application |
+| customer3@test.com | Extra customer |
+
+## Authentication in short
+
+- Login sets an httpOnly cookie holding a JWT (7 days). Passwords are hashed with bcrypt.
+- The browser calls `/api/...` on the website; `client/next.config.ts` forwards it to Express.
+- API routes are protected by `requireAuth` and `requireRole(...)` in `server/src/middleware/auth.ts`.
+- Pages are protected by `client/proxy.ts` (fast redirect) and `client/components/RequireRole.tsx`.
+- Login is rate-limited: 5 failed attempts per email per 15 minutes.
 
 ## Scripts (run from the root)
 

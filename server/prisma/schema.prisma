@@ -135,6 +135,7 @@ model SellerProfile {
   description String?
   logoUrl     String?
   phone       String?
+  address     String? // shop / pickup address from the "Become a seller" form
   status      SellerStatus @default(PENDING)
   approvedAt  DateTime?
   createdAt   DateTime     @default(now())

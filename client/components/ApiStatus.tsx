@@ -2,7 +2,6 @@
 
 // Shows whether the API and the database are reachable, by calling GET /api/health.
 import { useEffect, useState } from "react";
-import { API_URL } from "@/lib/api";
 
 type Health = {
   status: "ok" | "degraded";
@@ -19,7 +18,7 @@ type State =
 // Calls the API and turns the answer into a display state.
 async function fetchHealth(): Promise<State> {
   try {
-    const res = await fetch(`${API_URL}/api/health`, { cache: "no-store" });
+    const res = await fetch("/api/health", { cache: "no-store" });
     const health: Health = await res.json();
     return { kind: "done", health };
   } catch {
@@ -43,13 +42,13 @@ export default function ApiStatus() {
   }
 
   let dot = "bg-zinc-400";
-  let label = "Checking API…";
+  let label = "Checking APIâ€¦";
   let detail = "";
 
   if (state.kind === "error") {
     dot = "bg-red-500";
     label = "API unreachable";
-    detail = `Is the server running on ${API_URL}?`;
+    detail = "Is the API server running? Start it with npm run dev.";
   } else if (state.kind === "done") {
     const ok = state.health.status === "ok";
     dot = ok ? "bg-green-500" : "bg-amber-500";

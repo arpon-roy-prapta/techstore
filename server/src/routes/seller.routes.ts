@@ -7,6 +7,7 @@ import * as products from "../controllers/sellerProduct.controller.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 import { validateBody } from "../middleware/validate.js";
 import { imageUpload } from "../middleware/upload.js";
+import { uploadLimiter } from "../middleware/rateLimit.js";
 import { sellerApplicationSchema } from "../validators/seller.schemas.js";
 import { productSchema, stockSchema } from "../validators/sellerProduct.schemas.js";
 import { seller as orders } from "../controllers/order.controller.js";
@@ -33,7 +34,7 @@ router.put("/products/:id", seller, validateBody(productSchema), products.update
 router.delete("/products/:id", seller, products.remove);
 router.get("/stock", seller, products.stock);
 router.patch("/variants/:id/stock", seller, validateBody(stockSchema), products.updateStock);
-router.post("/uploads", seller, imageUpload, products.upload);
+router.post("/uploads", seller, uploadLimiter, imageUpload, products.upload);
 
 // Orders for this seller's shop
 router.get("/orders", seller, orders.list);

@@ -131,7 +131,13 @@ function specCondition(field: SpecField, values: string[]): Prisma.ProductWhereI
 // ---------------------------------------------------------------------
 // GET /api/products
 // ---------------------------------------------------------------------
-export async function listProducts(query: ProductQuery, specs: SpecSelection) {
+export function listProducts(query: ProductQuery, specs: SpecSelection) {
+  // Category and search pages are the busiest requests: remember each answer for 30 seconds.
+  // (Any product, stock or review change calls clearCache, so shoppers rarely see stale data.)
+  return cached(`list:${JSON.stringify([query, specs])}`, 30_000, () => loadProducts(query, specs));
+}
+
+async function loadProducts(query: ProductQuery, specs: SpecSelection) {
   const category = query.category ? await findCategory(query.category) : null;
   const categoryIds = category ? [category.id, ...category.children.map((c) => c.id)] : null;
   const fields = (category?.specFields as SpecField[] | null) ?? [];
@@ -419,7 +425,13 @@ function toDetail(p: DetailRow) {
 }
 
 // GET /api/products/:slug -> product, rating breakdown and related products
-export async function getProductDetail(slug: string) {
+export function getProductDetail(slug: string) {
+  // Product pages are read far more often than they change: remember for 30 seconds
+  // (stock, price and review changes call clearCache).
+  return cached(`detail:${slug}`, 30_000, () => loadProductDetail(slug));
+}
+
+async function loadProductDetail(slug: string) {
   const product = await prisma.product.findFirst({ where: { slug, isActive: true }, select: detailSelect });
   if (!product) throw new AppError(404, "Product not found.");
 

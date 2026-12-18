@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Heart, ShoppingCart, Star, Trash2 } from "lucide-react";
 import RequireRole from "@/components/RequireRole";
 import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/context/ToastContext";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { formatPrice } from "@/lib/format";
@@ -26,6 +27,7 @@ export default function WishlistPage() {
 
 function WishlistView() {
   const { setCartCount } = useAuth();
+  const toast = useToast();
   const loaded = useApi<{ items: WishlistItem[] }>("/wishlist");
   const [removedIds, setRemovedIds] = useState<string[]>([]); // hidden after move / remove
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -69,6 +71,7 @@ function WishlistView() {
     try {
       await api(`/wishlist/${item.id}`, { method: "DELETE" });
       setRemovedIds((ids) => [...ids, item.id]);
+      toast.info("Removed from your wishlist");
     } catch (err) {
       setNotice({ type: "error", text: err instanceof ApiError ? err.message : "Could not remove it." });
     } finally {

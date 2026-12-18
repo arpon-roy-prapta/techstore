@@ -12,6 +12,7 @@ import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
 import RequireRole from "@/components/RequireRole";
 import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/context/ToastContext";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { formatPrice } from "@/lib/format";
@@ -27,7 +28,9 @@ export default function CartPage() {
 }
 
 function CartView() {
+
   const { setCartCount } = useAuth();
+  const toast = useToast();
   const loaded = useApi<Cart>("/cart");
   const [updated, setUpdated] = useState<Cart | null>(null); // the cart after our own changes
   const [busyId, setBusyId] = useState<string | null>(null); // the item being changed
@@ -52,7 +55,10 @@ function CartView() {
 
   const setQuantity = (item: CartItem, quantity: number) =>
     change(item.id, () => api<Cart>(`/cart/items/${item.id}`, { method: "PATCH", body: { quantity } }));
-  const remove = (item: CartItem) => change(item.id, () => api<Cart>(`/cart/items/${item.id}`, { method: "DELETE" }));
+  const remove = async (item: CartItem) => {
+    await change(item.id, () => api<Cart>(`/cart/items/${item.id}`, { method: "DELETE" }));
+    toast.info(`Removed ${item.product.title} from your cart`);
+  };
 
   if (loaded.error && !cart) {
     return (

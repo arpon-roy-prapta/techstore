@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/context/ToastContext";
 import type { User } from "@/lib/types";
 import { Alert, Button, Card, Field } from "@/components/ui";
 
 // Edit name and phone. Email can't be changed here.
 export default function ProfileForm({ user }: { user: User }) {
   const { refreshUser } = useAuth();
+  const toast = useToast();
   const [name, setName] = useState(user.name);
   const [phone, setPhone] = useState(user.phone ?? "");
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -24,6 +26,7 @@ export default function ProfileForm({ user }: { user: User }) {
       await api("/users/me", { method: "PATCH", body: { name, phone } });
       await refreshUser(); // the navbar shows the new name too
       setMessage({ type: "success", text: "Profile saved." });
+      toast.success("Profile saved");
     } catch (err) {
       const apiErr = err instanceof ApiError ? err : null;
       setMessage({ type: "error", text: apiErr?.message ?? "Could not save your profile." });

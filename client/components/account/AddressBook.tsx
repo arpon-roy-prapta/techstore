@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { MapPin, Pencil, Plus, Trash2 } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
+import { useToast } from "@/context/ToastContext";
 import type { Address } from "@/lib/types";
 import { Alert, Button, Card, Field, Spinner } from "@/components/ui";
 
@@ -20,6 +21,7 @@ const emptyForm = {
 type AddressForm = typeof emptyForm;
 
 export default function AddressBook() {
+  const toast = useToast();
   const [addresses, setAddresses] = useState<Address[] | null>(null);
   const [error, setError] = useState("");
   // null = form closed, "new" = adding, otherwise the id being edited
@@ -80,6 +82,7 @@ export default function AddressBook() {
         await api(`/users/me/addresses/${editing}`, { method: "PUT", body: form });
       }
       setEditing(null);
+      toast.success(editing === "new" ? "Address added" : "Address updated");
       await load();
     } catch (err) {
       const apiErr = err instanceof ApiError ? err : null;
@@ -91,13 +94,17 @@ export default function AddressBook() {
   }
 
   async function makeDefault(id: string) {
-    await api(`/users/me/addresses/${id}/default`, { method: "PATCH" }).catch(() => setError("Could not update."));
+    await api(`/users/me/addresses/${id}/default`, { method: "PATCH" })
+      .then(() => toast.success("Default address changed"))
+      .catch(() => setError("Could not update."));
     await load();
   }
 
   async function remove(id: string) {
     if (!confirm("Delete this address?")) return;
-    await api(`/users/me/addresses/${id}`, { method: "DELETE" }).catch(() => setError("Could not delete."));
+    await api(`/users/me/addresses/${id}`, { method: "DELETE" })
+      .then(() => toast.success("Address deleted"))
+      .catch(() => setError("Could not delete."));
     await load();
   }
 

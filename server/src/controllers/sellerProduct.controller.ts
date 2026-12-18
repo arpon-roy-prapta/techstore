@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import * as service from "../services/sellerProduct.service.js";
 import { uploadImage } from "../utils/cloudinary.js";
 import { AppError } from "../utils/AppError.js";
+import { looksLikeImage } from "../middleware/upload.js";
 import { sellerProductQuerySchema } from "../validators/sellerProduct.schemas.js";
 
 // Every handler first finds the logged-in seller's profile; the service then
@@ -61,6 +62,9 @@ export async function upload(req: Request, res: Response) {
   await sellerOf(req);
   const files = (req.files as Express.Multer.File[] | undefined) ?? [];
   if (files.length === 0) throw new AppError(400, "Choose at least one image.");
+  for (const file of files) {
+    if (!looksLikeImage(file.buffer)) throw new AppError(400, `"${file.originalname}" is not a real image file.`);
+  }
   // Upload them one after another to keep memory use low
   const images = [];
   for (const file of files) images.push(await uploadImage(file.buffer));

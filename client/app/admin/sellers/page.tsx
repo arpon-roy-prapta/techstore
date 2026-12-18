@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import RequireRole from "@/components/RequireRole";
 import { api, ApiError } from "@/lib/api";
+import { useToast } from "@/context/ToastContext";
 import type { SellerApplication, SellerStatus } from "@/lib/types";
 import { Alert, Button, Card, Spinner, StatusBadge } from "@/components/ui";
 
@@ -15,6 +16,7 @@ const tabs: { label: string; value: SellerStatus | "" }[] = [
 ];
 
 function SellerApprovals() {
+  const toast = useToast();
   const [status, setStatus] = useState<SellerStatus | "">("PENDING");
   const [sellers, setSellers] = useState<SellerApplication[] | null>(null);
   const [error, setError] = useState("");
@@ -47,6 +49,7 @@ function SellerApprovals() {
     try {
       await api(`/admin/sellers/${id}`, { method: "PATCH", body: { status: decision } });
       setSellers((await fetchSellers()).sellers);
+      toast.success(decision === "APPROVED" ? "Seller approved" : "Application rejected");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not save the decision.");
     } finally {

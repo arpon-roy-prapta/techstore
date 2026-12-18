@@ -62,6 +62,7 @@ export function listApplications(status?: SellerStatus) {
   return prisma.sellerProfile.findMany({
     where: status ? { status } : undefined,
     orderBy: { createdAt: "desc" },
+    take: 100, // newest 100 applications
     include: { user: { select: { id: true, name: true, email: true } } },
   });
 }

@@ -65,12 +65,14 @@ export async function getFormOptions() {
 // Dashboard and lists
 // ---------------------------------------------------------------------
 export async function getDashboard(sellerId: string) {
-  const [products, active, lowStock, outOfStock] = await Promise.all([
+  const [products, active, lowStock, outOfStock, lowStockCount] = await Promise.all([
+
     prisma.product.count({ where: { sellerId } }),
     prisma.product.count({ where: { sellerId, isActive: true } }),
     prisma.productVariant.findMany({
       where: { product: { sellerId }, stock: { lt: LOW_STOCK } },
       orderBy: [{ stock: "asc" }, { sku: "asc" }],
+      take: 30, // the 30 most urgent; the count below covers all of them
       select: {
         id: true,
         sku: true,
@@ -80,10 +82,11 @@ export async function getDashboard(sellerId: string) {
       },
     }),
     prisma.productVariant.count({ where: { product: { sellerId }, stock: 0 } }),
+    prisma.productVariant.count({ where: { product: { sellerId }, stock: { lt: LOW_STOCK } } }),
   ]);
 
   return {
-    stats: { products, active, hidden: products - active, lowStock: lowStock.length - outOfStock, outOfStock },
+    stats: { products, active, hidden: products - active, lowStock: lowStockCount - outOfStock, outOfStock },
     // Variants that need restocking (out of stock first)
     lowStockItems: lowStock,
   };

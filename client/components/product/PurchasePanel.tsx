@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { GitCompareArrows, Heart, MessageCircle, Minus, Plus, ShoppingCart, Zap } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/context/ToastContext";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { messagesHref } from "@/lib/chat";
@@ -21,6 +22,7 @@ type Notice = { type: "success" | "error" | "info"; text: React.ReactNode } | nu
 export default function PurchasePanel({ product, variant }: { product: ProductDetail; variant: Variant }) {
   const router = useRouter();
   const { user, setCartCount } = useAuth();
+  const toast = useToast();
   const [quantity, setQuantity] = useState(1);
   const [busy, setBusy] = useState<"cart" | "buy" | "wish" | "chat" | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
@@ -91,6 +93,7 @@ export default function PurchasePanel({ product, variant }: { product: ProductDe
       if (saved) await api(`/wishlist/${product.id}`, { method: "DELETE" });
       else await api("/wishlist", { method: "POST", body: { productId: product.id } });
       setSavedOverride(!saved);
+      toast.success(saved ? "Removed from your wishlist" : "Saved to your wishlist");
     } catch (err) {
       setNotice({ type: "error", text: err instanceof ApiError ? err.message : "Could not update your wishlist." });
     } finally {

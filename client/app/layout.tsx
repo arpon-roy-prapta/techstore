@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { ChatProvider } from "@/context/ChatContext";
+import { ToastProvider } from "@/context/ToastContext";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CompareBar from "@/components/product/CompareBar";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <ToastProvider>
         <AuthProvider>
           <ChatProvider>
             <Navbar />
@@ -43,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Suspense>
           </ChatProvider>
         </AuthProvider>
+        </ToastProvider>
       </body>
     </html>
   );

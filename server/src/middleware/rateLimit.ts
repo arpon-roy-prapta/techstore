@@ -37,3 +37,45 @@ export const messageLimiter = rateLimit({
   keyGenerator: (req) => req.user?.id ?? "anonymous",
   message: { message: "You're sending messages too fast. Please wait a few seconds." },
 });
+
+// Safety net for the whole API: 600 requests per minute per IP address.
+// Normal browsing stays far below this; a script hammering the server does not.
+export const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 600,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  skip: (req) => req.path === "/health", // uptime monitors may call this often
+  message: { message: "Too many requests. Please slow down and try again in a minute." },
+});
+
+// Creating accounts: 10 per hour per IP address, to stop bots filling the user table.
+export const registerLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { message: "Too many accounts created from this connection. Please try again later." },
+});
+
+// Password changes: 5 FAILED tries per 15 minutes per user (stops guessing the current password
+// from a stolen session). Runs after requireAuth.
+export const passwordLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  skipSuccessfulRequests: true,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  keyGenerator: (req) => req.user?.id ?? "anonymous",
+  message: { message: "Too many failed attempts. Please wait 15 minutes and try again." },
+});
+
+// Image uploads: 30 per 10 minutes per user (each upload costs Cloudinary storage).
+export const uploadLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  limit: 30,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  keyGenerator: (req) => req.user?.id ?? "anonymous",
+  message: { message: "Too many uploads. Please wait a few minutes." },
+});

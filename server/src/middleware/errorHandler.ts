@@ -46,6 +46,12 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     return;
   }
 
+  // Request body bigger than the 1 MB limit (set in app.ts)
+  if (typeof err === "object" && err !== null && (err as { type?: string }).type === "entity.too.large") {
+    res.status(413).json({ message: "That request is too large." });
+    return;
+  }
+
   // Broken JSON in the request body
   if (err instanceof SyntaxError && "body" in err) {
     res.status(400).json({ message: "Invalid JSON in request body." });

@@ -14,6 +14,7 @@ export async function getWishlist(userId: string) {
   const items = await prisma.wishlistItem.findMany({
     where: { userId },
     orderBy: { createdAt: "desc" },
+    take: 100, // newest 100 saved products
     select: {
       createdAt: true,
       product: {

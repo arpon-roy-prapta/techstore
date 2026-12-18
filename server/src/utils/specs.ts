@@ -4,7 +4,7 @@
 
 // Label and unit for every spec key used in the catalog.
 // The order here is also the order of the rows in the table.
-const SPEC_LABELS: Record<string, { label: string; unit?: string }> = {
+export const SPEC_LABELS: Record<string, { label: string; unit?: string }> = {
   // phones and laptops
   cpu: { label: "Processor" },
   chipset: { label: "Chipset" },

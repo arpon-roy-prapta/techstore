@@ -25,12 +25,14 @@ type ApiOptions = {
 };
 
 export async function api<T = unknown>(path: string, options: ApiOptions = {}): Promise<T> {
+  const isForm = options.body instanceof FormData;
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {
       method: options.method ?? "GET",
-      headers: options.body ? { "Content-Type": "application/json" } : undefined,
-      body: options.body ? JSON.stringify(options.body) : undefined,
+      // FormData (file uploads) is sent as-is; everything else as JSON
+      headers: options.body && !isForm ? { "Content-Type": "application/json" } : undefined,
+      body: isForm ? (options.body as FormData) : options.body ? JSON.stringify(options.body) : undefined,
       credentials: "same-origin",
       cache: "no-store",
     });

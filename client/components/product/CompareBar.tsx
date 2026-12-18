@@ -15,7 +15,9 @@ import {
 export default function CompareBar() {
   const items = useCompareList();
   const pathname = usePathname();
-  if (items.length === 0 || pathname === "/compare") return null;
+  // Not shown on the compare page itself or in the seller / admin areas
+  const hidden = pathname === "/compare" || pathname.startsWith("/seller") || pathname.startsWith("/admin");
+  if (items.length === 0 || hidden) return null;
 
   return (
     <>

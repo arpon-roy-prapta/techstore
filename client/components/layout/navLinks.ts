@@ -23,6 +23,8 @@ export function accountLinks(user: User | null): NavLink[] {
   if (user.role === "SELLER") {
     return [
       { href: "/seller", label: "Seller dashboard" },
+      { href: "/seller/products", label: "My products" },
+      { href: "/seller/stock", label: "Stock" },
       { href: "/orders", label: "My orders" },
       { href: "/account", label: "My profile" },
     ];

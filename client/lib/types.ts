@@ -155,3 +155,86 @@ export type CompareData = {
   }[];
   rows: { label: string; values: (string | null)[]; different: boolean }[];
 };
+// ---- Seller area ----
+export type FormField = {
+  key: string;
+  label: string;
+  type: "number" | "text" | "boolean" | "select" | "multiselect";
+  unit?: string;
+  options?: string[];
+  required?: boolean;
+};
+
+export type SellerCategoryOption = {
+  id: string;
+  label: string; // "Laptops › Gaming Laptops"
+  rootSlug: string;
+  pcSlot: string | null;
+  specFields: FormField[];
+  pcFields: FormField[];
+};
+
+export type SellerFormOptions = {
+  categories: SellerCategoryOption[];
+  brands: { id: string; name: string }[];
+  lowStock: number;
+};
+
+export type SellerProductRow = {
+  id: string;
+  title: string;
+  slug: string;
+  model: string;
+  isActive: boolean;
+  updatedAt: string;
+  category: string;
+  brand: string;
+  image: string | null;
+  minPrice: number;
+  maxPrice: number;
+  variantCount: number;
+  totalStock: number;
+  lowStockVariants: number;
+  outOfStockVariants: number;
+};
+
+// A product as the edit form loads it
+export type SellerProduct = {
+  id: string;
+  slug: string;
+  title: string;
+  model: string;
+  description: string;
+  categoryId: string;
+  brandId: string;
+  warrantyMonths: number;
+  isActive: boolean;
+  specs: Record<string, string | number | boolean>;
+  pc: Record<string, string | number | string[] | null>;
+  variants: {
+    id: string;
+    color: string | null;
+    storage: string | null;
+    sku: string;
+    price: number;
+    discountPrice: number | null;
+    stock: number;
+  }[];
+  images: { url: string; publicId: string | null }[];
+};
+
+export type StockRow = {
+  id: string;
+  sku: string;
+  name: string;
+  stock: number;
+  price: number;
+  productId: string;
+  productTitle: string;
+  image: string | null;
+};
+
+export type SellerDashboard = {
+  stats: { products: number; active: number; hidden: number; lowStock: number; outOfStock: number };
+  lowStockItems: { id: string; sku: string; name: string; stock: number; product: { id: string; title: string } }[];
+};

@@ -12,6 +12,10 @@ const envSchema = z.object({
   // Secret used to sign login tokens (JWT). Long and random, never committed.
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters (see server/.env.example)"),
   JWT_EXPIRES_DAYS: z.coerce.number().default(7),
+  // Cloudinary image hosting (optional: without them, image upload is turned off)
+  CLOUDINARY_CLOUD_NAME: z.string().optional(),
+  CLOUDINARY_API_KEY: z.string().optional(),
+  CLOUDINARY_API_SECRET: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);

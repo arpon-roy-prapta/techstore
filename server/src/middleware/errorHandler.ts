@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
+import multer from "multer";
 import { Prisma } from "../generated/prisma/client.js";
 import { AppError } from "../utils/AppError.js";
 
@@ -32,6 +33,16 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   // Unique constraint failed (e.g. email already used)
   if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
     res.status(409).json({ message: "This value is already in use." });
+    return;
+  }
+
+  // Upload problems (file too big, too many files)
+  if (err instanceof multer.MulterError) {
+    const messages: Partial<Record<string, string>> = {
+      LIMIT_FILE_SIZE: "Each image must be 5 MB or smaller.",
+      LIMIT_FILE_COUNT: "You can upload at most 8 images at a time.",
+    };
+    res.status(400).json({ message: messages[err.code] ?? "The upload could not be read." });
     return;
   }
 

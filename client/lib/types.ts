@@ -279,3 +279,39 @@ export type WishlistItem = {
   inStock: boolean;
   available: boolean;
 };
+
+// ---------------- Checkout ----------------
+
+export type PaymentMethodKey = "CASH_ON_DELIVERY" | "MOCK_CARD" | "BKASH" | "NAGAD";
+
+export type CheckoutOrder = {
+  id: string;
+  orderNumber: string;
+  status: string;
+  seller: string;
+  subtotal: number;
+  shippingFee: number;
+  total: number;
+  transactionId: string | null;
+  items: {
+    id: string;
+    title: string;
+    variantName: string;
+    sku: string;
+    imageUrl: string | null;
+    unitPrice: number;
+    quantity: number;
+    lineTotal: number;
+  }[];
+};
+
+export type CheckoutSummary = {
+  checkoutId: string;
+  placedAt: string;
+  method: PaymentMethodKey;
+  paymentStatus: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+  address: Omit<Address, "id" | "isDefault">;
+  orders: CheckoutOrder[];
+  total: number;
+  shippingFee: number;
+};

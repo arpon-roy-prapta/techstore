@@ -8,6 +8,7 @@ import sellerRoutes from "./seller.routes.js";
 import adminRoutes from "./admin.routes.js";
 import productRoutes from "./product.routes.js";
 import { cartRouter, wishlistRouter } from "./cart.routes.js";
+import checkoutRoutes from "./checkout.routes.js";
 import { getCategories } from "../controllers/catalog.controller.js";
 import { home } from "../controllers/product.controller.js";
 
@@ -22,6 +23,7 @@ router.use("/products", productRoutes);
 router.get("/home", home);
 router.use("/cart", cartRouter);
 router.use("/wishlist", wishlistRouter);
+router.use("/checkout", checkoutRoutes);
 
 // Navbar data
 router.get("/categories", getCategories);

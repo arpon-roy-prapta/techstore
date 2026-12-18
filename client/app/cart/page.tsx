@@ -142,11 +142,18 @@ function CartView() {
           {!cart.canCheckout && (
             <Alert type="error">Some items need your attention before you can check out.</Alert>
           )}
-          {/* Checkout is the next feature */}
-          <Button className="w-full py-3" disabled title="Checkout is coming in the next feature">
-            Proceed to checkout
-          </Button>
-          <p className="text-center text-xs text-zinc-400">Checkout is coming in the next update.</p>
+          {cart.canCheckout ? (
+            <Link
+              href="/checkout"
+              className="block w-full rounded-lg bg-blue-600 py-3 text-center text-sm font-semibold text-white hover:bg-blue-700"
+            >
+              Proceed to checkout
+            </Link>
+          ) : (
+            <Button className="w-full py-3" disabled>
+              Proceed to checkout
+            </Button>
+          )}
           <Link href="/products" className="block text-center text-sm font-medium text-blue-600 hover:underline">
             Continue shopping
           </Link>

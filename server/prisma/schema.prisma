@@ -50,7 +50,9 @@ enum OrderStatus {
 
 // Payments are simulated: a mock card gateway or Cash on Delivery
 enum PaymentMethod {
-  MOCK_CARD
+  MOCK_CARD // simulated card payment (no real gateway)
+  BKASH // simulated bKash mobile wallet
+  NAGAD // simulated Nagad mobile wallet
   CASH_ON_DELIVERY
 }
 

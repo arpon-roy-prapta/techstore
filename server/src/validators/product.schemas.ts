@@ -29,3 +29,16 @@ export const productQuerySchema = z.object({
 });
 
 export type ProductQuery = z.infer<typeof productQuerySchema>;
+
+// ?page= on its own (reviews list)
+export const pageSchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+});
+
+// GET /api/products/compare?slugs=a,b,c  (1 to 3 products)
+export const compareQuerySchema = z.object({
+  slugs: z
+    .string({ error: "Choose products to compare" })
+    .transform((v) => [...new Set(v.split(",").map((s) => s.trim()).filter(Boolean))])
+    .pipe(z.array(z.string().max(200)).min(1, "Choose products to compare").max(3, "You can compare up to 3 products")),
+});

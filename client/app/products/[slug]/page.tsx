@@ -1,6 +1,12 @@
-import ComingSoon from "@/components/ComingSoon";
+import { Suspense } from "react";
+import ProductView from "@/components/product/ProductView";
 
-// Product cards link here. The full product page is the next feature.
-export default function ProductDetailsPage() {
-  return <ComingSoon title="Product details" text="The product page with photos, variants and reviews is coming next." />;
+// /products/:slug  -> product details. ProductView reads the slug from the URL,
+// so it sits inside Suspense (needed by Next.js for URL-based hooks).
+export default function ProductPage() {
+  return (
+    <Suspense fallback={<div className="flex-1" />}>
+      <ProductView />
+    </Suspense>
+  );
 }

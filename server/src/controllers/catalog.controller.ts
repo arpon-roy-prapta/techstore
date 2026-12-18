@@ -7,8 +7,3 @@ export async function getCategories(_req: Request, res: Response) {
   res.set("Cache-Control", "public, max-age=300");
   res.json({ categories: await catalogService.getCategoryTree() });
 }
-
-// GET /api/cart/count  (logged in)
-export async function getCartCount(req: Request, res: Response) {
-  res.json({ count: await catalogService.getCartCount(req.user!.id) });
-}

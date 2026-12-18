@@ -7,9 +7,9 @@ import userRoutes from "./user.routes.js";
 import sellerRoutes from "./seller.routes.js";
 import adminRoutes from "./admin.routes.js";
 import productRoutes from "./product.routes.js";
-import { getCartCount, getCategories } from "../controllers/catalog.controller.js";
+import { cartRouter, wishlistRouter } from "./cart.routes.js";
+import { getCategories } from "../controllers/catalog.controller.js";
 import { home } from "../controllers/product.controller.js";
-import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
@@ -20,9 +20,10 @@ router.use("/seller", sellerRoutes);
 router.use("/admin", adminRoutes);
 router.use("/products", productRoutes);
 router.get("/home", home);
+router.use("/cart", cartRouter);
+router.use("/wishlist", wishlistRouter);
 
 // Navbar data
 router.get("/categories", getCategories);
-router.get("/cart/count", requireAuth, getCartCount);
 
 export default router;

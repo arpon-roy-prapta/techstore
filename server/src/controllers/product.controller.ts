@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import * as productService from "../services/product.service.js";
-import { productQuerySchema } from "../validators/product.schemas.js";
+import { compareQuerySchema, pageSchema, productQuerySchema } from "../validators/product.schemas.js";
 
 // Reads spec filters from the query string: f_ram_gb=16,32 -> { ram_gb: ["16", "32"] }
 function readSpecFilters(query: Request["query"]): productService.SpecSelection {
@@ -40,4 +40,21 @@ export async function suggest(req: Request, res: Response) {
 export async function home(_req: Request, res: Response) {
   res.set("Cache-Control", "public, max-age=60");
   res.json(await productService.getHomeData());
+}
+
+// GET /api/products/:slug -> product page data
+export async function detail(req: Request, res: Response) {
+  res.json(await productService.getProductDetail(String(req.params.slug)));
+}
+
+// GET /api/products/:slug/reviews?page=
+export async function reviews(req: Request, res: Response) {
+  const { page } = pageSchema.parse(req.query);
+  res.json(await productService.getReviews(String(req.params.slug), page));
+}
+
+// GET /api/products/compare?slugs=a,b,c
+export async function compare(req: Request, res: Response) {
+  const { slugs } = compareQuerySchema.parse(req.query);
+  res.json(await productService.compareProducts(slugs));
 }

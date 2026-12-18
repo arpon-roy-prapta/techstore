@@ -4,6 +4,7 @@ import { Prisma } from "../generated/prisma/client.js";
 import { prisma } from "../utils/prisma.js";
 import { AppError } from "../utils/AppError.js";
 import { cached } from "../utils/cache.js";
+import { buildSpecRows } from "../utils/specs.js";
 import type { ProductQuery } from "../validators/product.schemas.js";
 
 // ---------------------------------------------------------------------
@@ -347,4 +348,188 @@ export function getHomeData() {
         .slice(0, 10),
     };
   });
+}
+
+// ---------------------------------------------------------------------
+// Product page and compare page
+// ---------------------------------------------------------------------
+
+// Everything the product page shows about one product
+const detailSelect = {
+  id: true,
+  title: true,
+  slug: true,
+  model: true,
+  description: true,
+  warrantyMonths: true,
+  specs: true,
+  avgRating: true,
+  reviewCount: true,
+  categoryId: true,
+  socket: true,
+  ramType: true,
+  formFactor: true,
+  tdpWatts: true,
+  gpuLengthMm: true,
+  psuWatts: true,
+  caseMaxGpuMm: true,
+  supportedFormFactors: true,
+  brand: { select: { name: true, slug: true } },
+  category: {
+    select: { id: true, name: true, slug: true, parentId: true, parent: { select: { name: true, slug: true } } },
+  },
+  seller: { select: { storeName: true, slug: true } },
+  images: { orderBy: { position: "asc" }, select: { id: true, url: true, altText: true } },
+  variants: {
+    orderBy: [{ isDefault: "desc" }, { price: "asc" }],
+    select: { id: true, name: true, color: true, storage: true, price: true, discountPrice: true, stock: true, isDefault: true },
+  },
+} satisfies Prisma.ProductSelect;
+
+type DetailRow = Prisma.ProductGetPayload<{ select: typeof detailSelect }>;
+
+// Shapes a product row for the client (Decimal -> number, specs -> table rows)
+function toDetail(p: DetailRow) {
+  return {
+    id: p.id,
+    title: p.title,
+    slug: p.slug,
+    model: p.model,
+    description: p.description,
+    warrantyMonths: p.warrantyMonths,
+    rating: p.avgRating,
+    reviewCount: p.reviewCount,
+    brand: p.brand,
+    category: { name: p.category.name, slug: p.category.slug, parent: p.category.parent },
+    seller: p.seller,
+    images: p.images,
+    variants: p.variants.map((v) => ({
+      id: v.id,
+      name: v.name,
+      color: v.color,
+      storage: v.storage,
+      price: Number(v.price),
+      salePrice: v.discountPrice != null ? Number(v.discountPrice) : null,
+      stock: v.stock,
+      isDefault: v.isDefault,
+    })),
+    specs: buildSpecRows(p.specs, p),
+  };
+}
+
+// GET /api/products/:slug -> product, rating breakdown and related products
+export async function getProductDetail(slug: string) {
+  const product = await prisma.product.findFirst({ where: { slug, isActive: true }, select: detailSelect });
+  if (!product) throw new AppError(404, "Product not found.");
+
+  const [ratingGroups, related] = await Promise.all([
+    // How many 5-star, 4-star, ... reviews
+    prisma.review.groupBy({ by: ["rating"], where: { productId: product.id }, _count: { _all: true } }),
+    // Related products: same category, best rated first
+    prisma.product.findMany({
+      where: { isActive: true, categoryId: product.categoryId, id: { not: product.id } },
+      orderBy: [{ avgRating: "desc" }, { createdAt: "desc" }, { id: "asc" }],
+      take: 8,
+      select: cardSelect,
+    }),
+  ]);
+
+  const ratingBreakdown = [5, 4, 3, 2, 1].map((stars) => ({
+    stars,
+    count: ratingGroups.find((g) => g.rating === stars)?._count._all ?? 0,
+  }));
+
+  return { product: toDetail(product), ratingBreakdown, related: related.map(toCard) };
+}
+
+// GET /api/products/:slug/reviews?page= -> newest reviews first, 5 per page
+export async function getReviews(slug: string, page: number) {
+  const product = await prisma.product.findUnique({ where: { slug }, select: { id: true } });
+  if (!product) throw new AppError(404, "Product not found.");
+
+  const limit = 5;
+  const [total, rows] = await Promise.all([
+    prisma.review.count({ where: { productId: product.id } }),
+    prisma.review.findMany({
+      where: { productId: product.id },
+      orderBy: [{ createdAt: "desc" }, { id: "asc" }],
+      skip: (page - 1) * limit,
+      take: limit,
+      select: { id: true, rating: true, title: true, comment: true, createdAt: true, user: { select: { name: true } } },
+    }),
+  ]);
+
+  return {
+    // Only first name + initial of the reviewer is shown, e.g. "Rahim K."
+    reviews: rows.map(({ user, ...r }) => ({ ...r, author: shortName(user.name) })),
+    pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
+  };
+}
+
+function shortName(name: string) {
+  const [first, last] = name.trim().split(/\s+/);
+  return last ? `${first} ${last[0]}.` : first;
+}
+
+// GET /api/products/compare?slugs=a,b,c
+// Up to 3 products of the same category, with their specs lined up row by row.
+export async function compareProducts(slugs: string[]) {
+  const rows = await prisma.product.findMany({
+    where: { slug: { in: slugs }, isActive: true },
+    select: detailSelect,
+  });
+  // Keep the order the user picked
+  const products = slugs.map((s) => rows.find((p) => p.slug === s)).filter((p) => p !== undefined);
+  if (products.length === 0) throw new AppError(404, "None of these products were found.");
+
+  // "Same category" means the same top-level category (Gaming Laptops and MacBooks are both Laptops)
+  const topCategory = (p: DetailRow) => p.category.parentId ?? p.category.id;
+  if (new Set(products.map(topCategory)).size > 1) {
+    throw new AppError(400, "You can only compare products from the same category.");
+  }
+
+  const details = products.map(toDetail);
+
+  // Every spec label any of the products has, in first-seen order
+  const labels: string[] = [];
+  for (const d of details) for (const s of d.specs) if (!labels.includes(s.label)) labels.push(s.label);
+
+  const general = [
+    { label: "Brand", values: details.map((d) => d.brand.name) },
+    { label: "Model", values: details.map((d) => d.model) },
+    { label: "Warranty", values: details.map((d) => (d.warrantyMonths ? `${d.warrantyMonths} months` : "No warranty")) },
+    { label: "Sold by", values: details.map((d) => d.seller.storeName) },
+  ];
+  const specRows = labels.map((label) => ({
+    label,
+    values: details.map((d) => d.specs.find((s) => s.label === label)?.value ?? null),
+  }));
+
+  // A row is "different" when the products don't all have the same value
+  const table = [...general, ...specRows].map((row) => ({
+    ...row,
+    different: new Set(row.values.map((v) => v ?? "-")).size > 1,
+  }));
+
+  const category = products[0].category.parent ?? { name: products[0].category.name, slug: products[0].category.slug };
+  return {
+    category,
+    // The header of each column looks like a product card
+    products: details.map((d) => {
+      const cheapest = [...d.variants].sort((a, b) => (a.salePrice ?? a.price) - (b.salePrice ?? b.price))[0];
+      return {
+        id: d.id,
+        slug: d.slug,
+        title: d.title,
+        image: d.images[0]?.url ?? null,
+        price: cheapest.price,
+        salePrice: cheapest.salePrice,
+        hasVariants: d.variants.length > 1,
+        rating: d.rating,
+        reviewCount: d.reviewCount,
+        stock: d.variants.reduce((sum, v) => sum + v.stock, 0),
+      };
+    }),
+    rows: table,
+  };
 }

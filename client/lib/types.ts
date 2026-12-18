@@ -91,3 +91,67 @@ export type FilterOptions = {
   price: { min: number; max: number };
   specs: SpecFilter[];
 };
+
+// ---- Product page ----
+export type Variant = {
+  id: string;
+  name: string;
+  color: string | null;
+  storage: string | null;
+  price: number;
+  salePrice: number | null;
+  stock: number;
+  isDefault: boolean;
+};
+
+export type SpecRow = { key: string; label: string; value: string };
+
+export type ProductDetail = {
+  id: string;
+  title: string;
+  slug: string;
+  model: string;
+  description: string;
+  warrantyMonths: number;
+  rating: number;
+  reviewCount: number;
+  brand: { name: string; slug: string };
+  category: { name: string; slug: string; parent: { name: string; slug: string } | null };
+  seller: { storeName: string; slug: string };
+  images: { id: string; url: string; altText: string | null }[];
+  variants: Variant[];
+  specs: SpecRow[];
+};
+
+export type ProductPageData = {
+  product: ProductDetail;
+  ratingBreakdown: { stars: number; count: number }[];
+  related: ProductCard[];
+};
+
+export type Review = {
+  id: string;
+  rating: number;
+  title: string | null;
+  comment: string | null;
+  createdAt: string;
+  author: string;
+};
+
+// ---- Compare page ----
+export type CompareData = {
+  category: { name: string; slug: string };
+  products: {
+    id: string;
+    slug: string;
+    title: string;
+    image: string | null;
+    price: number;
+    salePrice: number | null;
+    hasVariants: boolean;
+    rating: number;
+    reviewCount: number;
+    stock: number;
+  }[];
+  rows: { label: string; values: (string | null)[]; different: boolean }[];
+};

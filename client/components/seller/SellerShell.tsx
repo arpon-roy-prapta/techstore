@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Boxes, ClipboardList, LayoutDashboard, MessageSquare, PackagePlus, Store, Warehouse } from "lucide-react";
+import { useChat } from "@/context/ChatContext";
 import RequireRole from "@/components/RequireRole";
 import { Alert } from "@/components/ui";
 
@@ -14,7 +15,7 @@ const links = [
   { href: "/seller/products/new", label: "Add product", icon: PackagePlus },
   { href: "/seller/stock", label: "Stock", icon: Warehouse },
   { href: "/seller/orders", label: "Orders", icon: ClipboardList },
-  { href: "/seller/messages", label: "Messages", icon: MessageSquare, soon: true },
+  { href: "/seller/messages", label: "Messages", icon: MessageSquare },
 ];
 
 // The most specific link that matches the current page is highlighted
@@ -28,6 +29,7 @@ function activeHref(pathname: string) {
 export default function SellerShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const active = activeHref(pathname);
+  const { unread } = useChat();
 
   return (
     <RequireRole roles={["SELLER"]}>
@@ -42,29 +44,22 @@ export default function SellerShell({ children }: { children: React.ReactNode })
               aria-label="Seller menu"
               className="-mx-4 flex gap-1 overflow-x-auto border-b border-zinc-200 px-4 pb-2 lg:mx-0 lg:flex-col lg:border-0 lg:px-0"
             >
-              {links.map(({ href, label, icon: Icon, soon }) =>
-                soon ? (
-                  <span
-                    key={href}
-                    className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-400"
-                    title="Coming soon"
-                  >
-                    <Icon className="h-4 w-4" /> {label}
-                    <span className="rounded bg-zinc-100 px-1.5 text-[10px] uppercase">soon</span>
-                  </span>
-                ) : (
-                  <Link
-                    key={href}
-                    href={href}
-                    aria-current={active === href ? "page" : undefined}
-                    className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
-                      active === href ? "bg-blue-50 text-blue-700" : "text-zinc-700 hover:bg-zinc-100"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" /> {label}
-                  </Link>
-                ),
-              )}
+              {links.map(({ href, label, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active === href ? "page" : undefined}
+                  className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    active === href ? "bg-blue-50 text-blue-700" : "text-zinc-700 hover:bg-zinc-100"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" /> {label}
+                  {/* unread chat messages, updated live */}
+                  {href === "/seller/messages" && unread > 0 && (
+                    <span className="ml-auto rounded-full bg-red-500 px-1.5 text-[11px] font-bold text-white">{unread}</span>
+                  )}
+                </Link>
+              ))}
             </nav>
           </aside>
 

@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { ArrowRight, ClipboardList, FolderTree, Headset, ShieldCheck, Users } from "lucide-react";
+import { useChat } from "@/context/ChatContext";
 import RequireRole from "@/components/RequireRole";
 import { Card } from "@/components/ui";
 
-// Admin dashboard. "All orders" and "Seller approvals" work so far.
+// Admin dashboard. "All orders", "Support inbox" and "Seller approvals" work so far.
 export default function AdminDashboard() {
+  const { unread } = useChat();
   const soon = [
     { icon: Users, title: "Users", text: "Block or unblock accounts. Coming soon." },
     { icon: FolderTree, title: "Categories & brands", text: "Manage the catalog structure. Coming soon." },
-    { icon: Headset, title: "Customer support", text: "Answer support chats. Coming soon." },
   ];
 
   return (
@@ -35,6 +36,22 @@ export default function AdminDashboard() {
             </Card>
           </Link>
 
+          <Link href="/admin/messages" className="block">
+            <Card>
+              <div className="flex items-center gap-4">
+                <Headset className="h-10 w-10 rounded-xl bg-blue-50 p-2 text-blue-600" />
+                <div className="flex-1">
+                  <p className="font-semibold text-zinc-900">Support inbox</p>
+                  <p className="text-sm text-zinc-500">Answer customers&rsquo; &ldquo;Get help&rdquo; chats about their orders.</p>
+                </div>
+                {unread > 0 && (
+                  <span className="rounded-full bg-red-500 px-2.5 py-0.5 text-xs font-bold text-white">{unread} unread</span>
+                )}
+                <ArrowRight className="h-5 w-5 text-zinc-400" />
+              </div>
+            </Card>
+          </Link>
+
           <Link href="/admin/sellers" className="block">
             <Card>
               <div className="flex items-center gap-4">
@@ -48,7 +65,7 @@ export default function AdminDashboard() {
             </Card>
           </Link>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {soon.map(({ icon: Icon, title, text }) => (
               <Card key={title}>
                 <Icon className="h-8 w-8 text-zinc-400" />

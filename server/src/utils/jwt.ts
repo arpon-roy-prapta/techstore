@@ -24,7 +24,36 @@ export function signToken(payload: TokenPayload): string {
 export function verifyToken(token: string | undefined): TokenPayload | null {
   if (!token) return null;
   try {
-    return jwt.verify(token, env.JWT_SECRET) as TokenPayload;
+    const payload = jwt.verify(token, env.JWT_SECRET) as TokenPayload & { purpose?: string };
+    // A socket ticket (below) must never work as a login token
+    if (payload.purpose) return null;
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------------
+// Socket tickets (real-time chat)
+//
+// On localhost the chat socket can read the login cookie. In production the
+// website (Vercel) and the API (Render) are on different domains, so the
+// browser does not send the cookie to the socket. Instead the page asks the
+// normal, cookie-protected API for a "ticket": a JWT that only says "this is
+// user X, opening a socket", and that expires after 60 seconds.
+// ---------------------------------------------------------------------
+const SOCKET_PURPOSE = "socket";
+
+export function signSocketTicket(userId: string): string {
+  return jwt.sign({ sub: userId, purpose: SOCKET_PURPOSE }, env.JWT_SECRET, { expiresIn: 60 });
+}
+
+// Returns the user id, or null if the ticket is missing, expired or not a socket ticket
+export function verifySocketTicket(ticket: unknown): string | null {
+  if (typeof ticket !== "string" || !ticket) return null;
+  try {
+    const payload = jwt.verify(ticket, env.JWT_SECRET) as { sub: string; purpose?: string };
+    return payload.purpose === SOCKET_PURPOSE ? payload.sub : null;
   } catch {
     return null;
   }

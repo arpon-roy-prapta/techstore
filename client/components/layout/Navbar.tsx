@@ -1,12 +1,14 @@
 "use client";
 
-// Top navigation bar: logo, search, categories menu, cart and account menu.
+// Top navigation bar: logo, search, categories menu, messages, cart and account menu.
 // On small screens the menus move into a slide-down panel (hamburger button).
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronDown, Cpu, LayoutGrid, LogOut, Menu, ShoppingCart, User as UserIcon, X } from "lucide-react";
+import { ChevronDown, Cpu, LayoutGrid, LogOut, Menu, MessageCircle, ShoppingCart, User as UserIcon, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useChat } from "@/context/ChatContext";
+import { messagesHref } from "@/lib/chat";
 import { api } from "@/lib/api";
 import type { Category } from "@/lib/types";
 import { accountLinks } from "./navLinks";
@@ -143,6 +145,28 @@ function CartButton() {
   );
 }
 
+// ---------------- Messages icon with unread count ----------------
+// The count updates live: ChatContext refreshes it when a message arrives or is read.
+function MessagesButton() {
+  const { user } = useAuth();
+  const { unread } = useChat();
+  if (!user) return null;
+  return (
+    <Link
+      href={messagesHref(user.role)}
+      aria-label={`Messages, ${unread} unread`}
+      className="relative rounded-lg p-2 text-zinc-700 hover:bg-zinc-100"
+    >
+      <MessageCircle className="h-5 w-5" />
+      {unread > 0 && (
+        <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white">
+          {unread > 99 ? "99+" : unread}
+        </span>
+      )}
+    </Link>
+  );
+}
+
 // ---------------- Mobile menu panel ----------------
 function MobileMenu({ categories, onClose }: { categories: Category[]; onClose: () => void }) {
   const { user, logout } = useAuth();
@@ -219,6 +243,7 @@ export default function Navbar() {
         </div>
 
         <div className="ml-auto flex items-center gap-1 md:ml-0">
+          <MessagesButton />
           <CartButton />
           <div className="hidden lg:block">
             <AccountMenu />

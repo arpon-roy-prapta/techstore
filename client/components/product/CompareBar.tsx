@@ -15,8 +15,8 @@ import {
 export default function CompareBar() {
   const items = useCompareList();
   const pathname = usePathname();
-  // Not shown on the compare page itself, during checkout, or in the seller / admin areas
-  const hidden = ["/compare", "/checkout", "/seller", "/admin"].some((p) => pathname.startsWith(p));
+  // Not shown on the compare page itself, during checkout, in chat, or in the seller / admin areas
+  const hidden = ["/compare", "/checkout", "/messages", "/seller", "/admin"].some((p) => pathname.startsWith(p));
   if (items.length === 0 || hidden) return null;
 
   return (

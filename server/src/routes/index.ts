@@ -10,6 +10,7 @@ import productRoutes from "./product.routes.js";
 import { cartRouter, wishlistRouter } from "./cart.routes.js";
 import checkoutRoutes from "./checkout.routes.js";
 import orderRoutes from "./order.routes.js";
+import chatRoutes from "./chat.routes.js";
 import { getCategories } from "../controllers/catalog.controller.js";
 import { home } from "../controllers/product.controller.js";
 
@@ -26,6 +27,7 @@ router.use("/cart", cartRouter);
 router.use("/wishlist", wishlistRouter);
 router.use("/checkout", checkoutRoutes);
 router.use("/orders", orderRoutes);
+router.use("/chat", chatRoutes);
 
 // Navbar data
 router.get("/categories", getCategories);

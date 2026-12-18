@@ -8,6 +8,7 @@ import { GitCompareArrows, Heart, MessageCircle, Minus, Plus, ShoppingCart, Zap 
 import { useAuth } from "@/context/AuthContext";
 import { api, ApiError } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
+import { messagesHref } from "@/lib/chat";
 import { formatPrice } from "@/lib/format";
 import { addToCompare, startNewCompare, useCompareList, type CompareItem } from "@/lib/compare";
 import type { ProductDetail, Variant } from "@/lib/types";
@@ -21,7 +22,7 @@ export default function PurchasePanel({ product, variant }: { product: ProductDe
   const router = useRouter();
   const { user, setCartCount } = useAuth();
   const [quantity, setQuantity] = useState(1);
-  const [busy, setBusy] = useState<"cart" | "buy" | "wish" | null>(null);
+  const [busy, setBusy] = useState<"cart" | "buy" | "wish" | "chat" | null>(null);
   const [notice, setNotice] = useState<Notice>(null);
 
   const isShopper = user?.role === "CUSTOMER" || user?.role === "SELLER";
@@ -93,6 +94,20 @@ export default function PurchasePanel({ product, variant }: { product: ProductDe
     } catch (err) {
       setNotice({ type: "error", text: err instanceof ApiError ? err.message : "Could not update your wishlist." });
     } finally {
+      setBusy(null);
+    }
+  }
+
+  // "Ask the seller": open (or reopen) a chat about this product, then go to it
+  async function askSeller() {
+    if (!requireShopper() || !user) return;
+    setBusy("chat");
+    setNotice(null);
+    try {
+      const { conversationId } = await api<{ conversationId: string }>(`/chat/product/${product.id}`, { method: "POST" });
+      router.push(`${messagesHref(user.role)}?c=${conversationId}`);
+    } catch (err) {
+      setNotice({ type: "error", text: err instanceof ApiError ? err.message : "Could not open the chat." });
       setBusy(null);
     }
   }
@@ -226,12 +241,7 @@ export default function PurchasePanel({ product, variant }: { product: ProductDe
           <GitCompareArrows className="h-4 w-4" />
           {inCompare ? "In compare list" : "Add to compare"}
         </Button>
-        <Button
-          variant="ghost"
-          onClick={() =>
-            setNotice({ type: "info", text: `Chat with ${product.seller.storeName} is coming soon.` })
-          }
-        >
+        <Button variant="ghost" onClick={askSeller} loading={busy === "chat"}>
           <MessageCircle className="h-4 w-4" /> Ask the seller
         </Button>
       </div>

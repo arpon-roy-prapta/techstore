@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { ChatProvider } from "@/context/ChatContext";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CompareBar from "@/components/product/CompareBar";
@@ -23,7 +24,8 @@ export const metadata: Metadata = {
 };
 
 // Every page shares this frame: navbar on top, page content, footer at the bottom.
-// AuthProvider makes the logged-in user available to all pages.
+// AuthProvider makes the logged-in user available to all pages, and ChatProvider
+// keeps one live chat connection open while they browse.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -32,12 +34,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <AuthProvider>
-          <Navbar />
-          <main className="flex flex-1 flex-col">{children}</main>
-          <Footer />
-          <Suspense fallback={null}>
-            <CompareBar />
-          </Suspense>
+          <ChatProvider>
+            <Navbar />
+            <main className="flex flex-1 flex-col">{children}</main>
+            <Footer />
+            <Suspense fallback={null}>
+              <CompareBar />
+            </Suspense>
+          </ChatProvider>
         </AuthProvider>
       </body>
     </html>

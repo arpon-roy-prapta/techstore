@@ -27,3 +27,13 @@ export const payLimiter = rateLimit({
   keyGenerator: (req) => req.user?.id ?? "anonymous",
   message: { message: "Too many failed payment attempts. Please wait 10 minutes and try again." },
 });
+
+// Chat messages: at most 20 per 10 seconds per user, to stop spam floods.
+export const messageLimiter = rateLimit({
+  windowMs: 10 * 1000,
+  limit: 20,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  keyGenerator: (req) => req.user?.id ?? "anonymous",
+  message: { message: "You're sending messages too fast. Please wait a few seconds." },
+});

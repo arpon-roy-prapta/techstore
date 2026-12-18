@@ -12,6 +12,7 @@ const rules: { prefix: string; roles: string[] }[] = [
   { prefix: "/seller", roles: ["SELLER"] },
   { prefix: "/account", roles: ["CUSTOMER", "SELLER", "ADMIN"] },
   { prefix: "/orders", roles: ["CUSTOMER", "SELLER", "ADMIN"] },
+  { prefix: "/messages", roles: ["CUSTOMER", "SELLER"] }, // admins use /admin/messages
   { prefix: "/cart", roles: ["CUSTOMER", "SELLER"] }, // admins don't shop
   { prefix: "/wishlist", roles: ["CUSTOMER", "SELLER"] },
   { prefix: "/checkout", roles: ["CUSTOMER", "SELLER"] },
@@ -58,5 +59,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/seller/:path*", "/account/:path*", "/orders/:path*", "/cart", "/wishlist", "/checkout/:path*", "/login", "/register"],
+  matcher: ["/admin/:path*", "/seller/:path*", "/account/:path*", "/orders/:path*", "/messages", "/cart", "/wishlist", "/checkout/:path*", "/login", "/register"],
 };

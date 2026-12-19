@@ -20,6 +20,9 @@ import { PrismaClient } from "../src/generated/prisma/client.js";
 import type { OrderStatus, PaymentMethod } from "../src/generated/prisma/enums.js";
 import { brands, categories, sellers } from "./seed-data/catalog.js";
 import { products } from "./seed-data/products.js";
+// Real product photos (openly licensed, copied to Cloudinary). Credits: docs/IMAGE_CREDITS.md
+import productImages from "./seed-data/productImages.json" with { type: "json" };
+const photos: Record<string, string> = productImages;
 
 if (process.env.NODE_ENV === "production") {
   throw new Error("Refusing to seed: NODE_ENV is production.");
@@ -248,7 +251,9 @@ async function main() {
     const slug = slugify(p.title);
     // The cheapest price a buyer can pay (sale price if there is one)
     const minPrice = Math.min(...p.variants.map((v) => v.discountPrice ?? v.price));
-    const mainImage = placeholderImage(p.title, root);
+    // The real photo if we have one, otherwise a coloured placeholder with the name
+    const photo = photos[p.title];
+    const mainImage = photo ?? placeholderImage(p.title, root);
 
     const created = await prisma.product.create({
       data: {
@@ -286,10 +291,12 @@ async function main() {
           })),
         },
         images: {
-          create: [
-            { url: mainImage, altText: p.title, position: 0 },
-            { url: placeholderImage(`${p.brand} ${p.model}`, root), altText: `${p.title} (alternate view)`, position: 1 },
-          ],
+          create: photo
+            ? [{ url: photo, altText: p.title, position: 0 }]
+            : [
+                { url: mainImage, altText: p.title, position: 0 },
+                { url: placeholderImage(`${p.brand} ${p.model}`, root), altText: `${p.title} (alternate view)`, position: 1 },
+              ],
         },
       },
       include: { variants: { orderBy: { sku: "asc" } } },
@@ -312,6 +319,19 @@ async function main() {
     const found = productByTitle[title];
     if (!found) throw new Error(`Seed product not found: "${title}"`);
     return found;
+  }
+
+  // Category tiles on the home page: show the photo of the first product in that
+  // category (a product in a subcategory also counts for its top-level category)
+  const tileDone = new Set<string>();
+  for (const p of products) {
+    const photo = photos[p.title];
+    if (!photo) continue;
+    for (const slug of new Set([p.category, rootOf[p.category]])) {
+      if (tileDone.has(slug)) continue;
+      tileDone.add(slug);
+      await prisma.category.update({ where: { id: categoryIds[slug] }, data: { imageUrl: photo } });
+    }
   }
 
   // -------------------------------------------------------------------

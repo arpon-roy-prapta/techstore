@@ -81,6 +81,7 @@ Open http://localhost:3000 (website) and http://localhost:5000/api/health (API).
 | `npm run dev` | Starts the API and the website together |
 | `npm run db:migrate` | Applies schema changes |
 | `npm run db:seed` | Wipes the database and loads demo data (safe to re-run) |
+| `npm run db:images` | Puts the real product photos on products that still show placeholders (changes only images, safe on the live database) |
 | `npm run db:studio` | Browse the tables in Prisma Studio |
 | `npm test -w server` | Runs all 63 tests (`npm run test:unit -w server` for the fast ones) |
 | `npm run build` | Production build of both apps |
@@ -125,5 +126,6 @@ The checkout page is clearly labelled "Demo payment". Nothing is charged and car
 - [`SECURITY.md`](SECURITY.md): security measures
 - [`TESTING.md`](TESTING.md): test summary
 - [`DEPLOYMENT.md`](DEPLOYMENT.md): deploying to Vercel, Render and Neon
+- [`docs/IMAGE_CREDITS.md`](docs/IMAGE_CREDITS.md): source, author and licence of every product photo
 
 This is a university project.

@@ -1,0 +1,642 @@
+{
+  "Apple AirPods Pro 2 (USB-C)": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/AirPods_Pro_%282nd_generation%29.jpg/1280px-AirPods_Pro_%282nd_generation%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AirPods_Pro_(2nd_generation).jpg",
+    "author": "Hajoon0102",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Corsair HS80 RGB Wireless Gaming Headset": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/ST100VoidPro.jpg/1280px-ST100VoidPro.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ST100VoidPro.jpg",
+    "author": "Jaydenfromcanada",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "ASUS Prime AP201 Micro-ATX Case": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Cooler_Master_Elite_Midnight_Black_Mini-ITX_Case_1_2019-02-16.jpg/1280px-Cooler_Master_Elite_Midnight_Black_Mini-ITX_Case_1_2019-02-16.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cooler_Master_Elite_Midnight_Black_Mini-ITX_Case_1_2019-02-16.jpg",
+    "author": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "ASUS TUF Gaming GT502 Mid-Tower Case": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/PC-Geh%C3%A4use_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg/1280px-PC-Geh%C3%A4use_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:PC-Geh%C3%A4use_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg",
+    "author": "PantheraLeo1359531",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "Corsair 2000D Airflow Mini-ITX Case": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Cooler_Master_Elite_Midnight_Black_Mini-ITX_Case_4_2019-02-16.jpg/1280px-Cooler_Master_Elite_Midnight_Black_Mini-ITX_Case_4_2019-02-16.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cooler_Master_Elite_Midnight_Black_Mini-ITX_Case_4_2019-02-16.jpg",
+    "author": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Corsair 4000D Airflow Mid-Tower Case": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Corsair_780T_Geh%C3%A4use.jpg/1280px-Corsair_780T_Geh%C3%A4use.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Corsair_780T_Geh%C3%A4use.jpg",
+    "author": "Lucamon97",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": false
+  },
+  "MSI MAG FORGE 100R Mid-Tower Case": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/ATX_computer_case_-_left_-_2018-05-18.jpg/1280px-ATX_computer_case_-_left_-_2018-05-18.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ATX_computer_case_-_left_-_2018-05-18.jpg",
+    "author": "Bretwa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Samsung 25W USB-C Fast Charger": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/SAMSUNG_EP-TA800_25W_POWER_ADAPER_WHITE.jpg/1280px-SAMSUNG_EP-TA800_25W_POWER_ADAPER_WHITE.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:SAMSUNG_EP-TA800_25W_POWER_ADAPER_WHITE.jpg",
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Xiaomi 20000mAh 22.5W Power Bank": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Xiaomi_10000_mAh_Power_Bank.jpg/1280px-Xiaomi_10000_mAh_Power_Bank.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_10000_mAh_Power_Bank.jpg",
+    "author": "YipC",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "AMD Ryzen 5 7600 Processor": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/AMD%405nmCCD%286nmIOD%29%40Zen4%40Raphael%40Ryzen_5_7600%40100-000001015_BQ_2246SUY_9LS4795W20142_DSC01886-DSC02002.jpg/1280px-AMD%405nmCCD%286nmIOD%29%40Zen4%40Raphael%40Ryzen_5_7600%40100-000001015_BQ_2246SUY_9LS4795W20142_DSC01886-DSC02002.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSC01886-DSC02002.jpg",
+    "author": "FritzchensFritz",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": true
+  },
+  "AMD Ryzen 5 9600X Processor": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/AMD%404nmCCD%286nmIOD%29%40Zen5%40Granite_Ridge%40Ryzen_5_9600X%40100-000001405_BY_2429SUY_9AEQ579S40073_DSC01876.jpg/1280px-AMD%404nmCCD%286nmIOD%29%40Zen5%40Granite_Ridge%40Ryzen_5_9600X%40100-000001405_BY_2429SUY_9AEQ579S40073_DSC01876.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AMD@4nmCCD(6nmIOD)@Zen5@Granite_Ridge@Ryzen_5_9600X@100-000001405_BY_2429SUY_9AEQ579S40073_DSC01876.jpg",
+    "author": "FritzchensFritz",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": true
+  },
+  "AMD Ryzen 7 7800X3D Processor": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/AMD%405nmCCD%286nmIOD%29%40Zen4%40Raphael%40Ryzen_5_7600%40100-000001015_BQ_2246SUY_9LS4795W20142_DSC01886-DSC02002.jpg/1280px-AMD%405nmCCD%286nmIOD%29%40Zen4%40Raphael%40Ryzen_5_7600%40100-000001015_BQ_2246SUY_9LS4795W20142_DSC01886-DSC02002.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSC01886-DSC02002.jpg",
+    "author": "FritzchensFritz",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": true
+  },
+  "AMD Ryzen 7 9700X Processor": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/AMD_Ryzen_9_9950X.jpg/1280px-AMD_Ryzen_9_9950X.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_9_9950X.jpg",
+    "author": "4300streetcar",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "AMD Ryzen 9 7950X Processor": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/AMD_Ryzen_9_7900X.jpg/1280px-AMD_Ryzen_9_7900X.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_9_7900X.jpg",
+    "author": "CristoCalis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Intel Core i3-12100F Processor": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Intel_Core_i5_13600K.jpg/1280px-Intel_Core_i5_13600K.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_13600K.jpg",
+    "author": "4300streetcar",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "Intel Core i5-12400F Processor": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Intel_Core_i5_13600K.jpg/1280px-Intel_Core_i5_13600K.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_13600K.jpg",
+    "author": "4300streetcar",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "Intel Core i5-13400F Processor": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Intel_Core_i5_13600K.jpg/1280px-Intel_Core_i5_13600K.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_13600K.jpg",
+    "author": "4300streetcar",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "Intel Core i7-14700K Processor": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Intel_Core_i5_13600K.jpg/1280px-Intel_Core_i5_13600K.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_13600K.jpg",
+    "author": "4300streetcar",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "Intel Core i9-14900K Processor": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Intel_Core_i5_13600K.jpg/1280px-Intel_Core_i5_13600K.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5_13600K.jpg",
+    "author": "4300streetcar",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "ASUS Zenbook 14 OLED": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Asus_Zenbook_UX32V-8995.jpg/1280px-Asus_Zenbook_UX32V-8995.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Asus_Zenbook_UX32V-8995.jpg",
+    "author": "Raimond Spekking",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Dell Inspiron 15 3530 Laptop": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Dell_Inspiron_15_7000_%287559%29_%281%29.jpg/1280px-Dell_Inspiron_15_7000_%287559%29_%281%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dell_Inspiron_15_7000_(7559)_(1).jpg",
+    "author": "NOAA National Severe Storms Laboratory",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "exact": false
+  },
+  "HP Pavilion 15 Laptop": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/HP_Pavilion_15_cs3095nr.jpg/1280px-HP_Pavilion_15_cs3095nr.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:HP_Pavilion_15_cs3095nr.jpg",
+    "author": "Dienthoaiquangcao62",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Lenovo IdeaPad Slim 5 14": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Lenovo_IdeaPad_Flex14_laptop.jpg/1280px-Lenovo_IdeaPad_Flex14_laptop.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lenovo_IdeaPad_Flex14_laptop.jpg",
+    "author": "Info-farmer",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": false
+  },
+  "ASUS ROG Strix G16 Gaming Laptop": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/ROG_Strix_G16_2026-08-08_ASUS_03.jpg/1280px-ROG_Strix_G16_2026-08-08_ASUS_03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ROG_Strix_G16_2026-08-08_ASUS_03.jpg",
+    "author": "P1898",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": true
+  },
+  "HP Victus 15 Gaming Laptop": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/67/HP_Victus_15_gaming_laptop_side_view.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:HP_Victus_15_gaming_laptop_side_view.jpg",
+    "author": "Laziz940",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": true
+  },
+  "Lenovo Legion 5 Gen 9 Gaming Laptop": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Lenovo_Legion_Y520_%281%29.jpg/1280px-Lenovo_Legion_Y520_%281%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lenovo_Legion_Y520_(1).jpg",
+    "author": "TAKA@P.P.R.S",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "exact": false
+  },
+  "MSI Katana 15 Gaming Laptop": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/MSI_Gaming_Laptop_on_wood_floor.jpg/1280px-MSI_Gaming_Laptop_on_wood_floor.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MSI_Gaming_Laptop_on_wood_floor.jpg",
+    "author": "Kurt Kaiser",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": false
+  },
+  "ASUS Dual GeForce RTX 4060 OC 8GB Graphics Card": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg/1280px-Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg",
+    "author": "FreeMediaKid!",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "ASUS Dual Radeon RX 7600 OC 8GB Graphics Card": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/XFX_Radeon_RX_6750_XT.jpg/1280px-XFX_Radeon_RX_6750_XT.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:XFX_Radeon_RX_6750_XT.jpg",
+    "author": "VladoKosto",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "ASUS ROG Strix GeForce RTX 4090 OC 24GB Graphics Card": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Asus_Strix_RTX_4090.jpg/1280px-Asus_Strix_RTX_4090.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090.jpg",
+    "author": "Benlisquare",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "ASUS TUF Gaming GeForce RTX 4080 SUPER 16GB Graphics Card": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Gigabyte_GeForce_RTX_3090_Eagle_OC_24G%2C_24576_MiB_GDDR6X_Front_20201114_DSC5880.jpg/1280px-Gigabyte_GeForce_RTX_3090_Eagle_OC_24G%2C_24576_MiB_GDDR6X_Front_20201114_DSC5880.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gigabyte_GeForce_RTX_3090_Eagle_OC_24G,_24576_MiB_GDDR6X_Front_20201114_DSC5880.jpg",
+    "author": "PantheraLeo1359531",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "Gigabyte GeForce RTX 4070 SUPER WINDFORCE OC 12G Graphics Card": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_%286%29.jpg/1280px-2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_%286%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(6).jpg",
+    "author": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Gigabyte Radeon RX 7800 XT GAMING OC 16G Graphics Card": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/XFX_Radeon_RX_6750_XT.jpg/1280px-XFX_Radeon_RX_6750_XT.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:XFX_Radeon_RX_6750_XT.jpg",
+    "author": "VladoKosto",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "MSI GeForce RTX 4060 Ti VENTUS 2X BLACK 8G OC Graphics Card": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg/1280px-MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg",
+    "author": "TheStriker",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "MSI GeForce RTX 4090 SUPRIM X 24G Graphics Card": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Asus_Strix_RTX_4090_operational.jpg/1280px-Asus_Strix_RTX_4090_operational.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational.jpg",
+    "author": "Benlisquare",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Corsair MP600 PRO LPX PCIe 4.0 NVMe M.2 SSD": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/94/NVMe_SSd.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:NVMe_SSd.jpg",
+    "author": "User5515",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": false
+  },
+  "Kingston KC3000 PCIe 4.0 NVMe M.2 SSD": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/94/NVMe_SSd.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:NVMe_SSd.jpg",
+    "author": "User5515",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": false
+  },
+  "Kingston NV3 PCIe 4.0 NVMe M.2 SSD": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/2023_Dysk_SSD_Kingston_NV2_2TB.jpg/1280px-2023_Dysk_SSD_Kingston_NV2_2TB.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Dysk_SSD_Kingston_NV2_2TB.jpg",
+    "author": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Samsung 870 EVO 2.5-inch SATA SSD": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/21/SSD-Samsung-EVO-860-250Gb.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:SSD-Samsung-EVO-860-250Gb.jpg",
+    "author": "Grumbler eburg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Samsung 990 PRO PCIe 4.0 NVMe M.2 SSD": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg/1280px-SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg",
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Corsair K70 RGB PRO Mechanical Gaming Keyboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Mars_Gaming_MK6_gaming_keyboard_%2849426451032%29.jpg/1280px-Mars_Gaming_MK6_gaming_keyboard_%2849426451032%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mars_Gaming_MK6_gaming_keyboard_(49426451032).jpg",
+    "author": "Jorge Franganillo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "exact": false
+  },
+  "Logitech K380 Multi-Device Bluetooth Keyboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Logitech_K380_CJK_Keyboard.jpg/1280px-Logitech_K380_CJK_Keyboard.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Logitech_K380_CJK_Keyboard.jpg",
+    "author": "Cangjie6",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Apple MacBook Air 13-inch M4": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/MacBook_Air_%2813-inch%2C_M4%2C_Silver%29.jpg/1280px-MacBook_Air_%2813-inch%2C_M4%2C_Silver%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MacBook_Air_(13-inch,_M4,_Silver).jpg",
+    "author": "AzureSaturn",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": true
+  },
+  "Apple MacBook Pro 14-inch M4 Pro": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/MacBook_Pro_%2814-inch%2C_M5%2C_Space_Black%29.jpg/1280px-MacBook_Pro_%2814-inch%2C_M5%2C_Space_Black%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MacBook_Pro_(14-inch,_M5,_Space_Black).jpg",
+    "author": "AzureSaturn",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": false
+  },
+  "Logitech G PRO X SUPERLIGHT 2 Wireless Gaming Mouse": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Logitech_Pro_X_Superlight_2_sample_20231216.jpg/1280px-Logitech_Pro_X_Superlight_2_sample_20231216.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Logitech_Pro_X_Superlight_2_sample_20231216.jpg",
+    "author": "Solomon203",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Logitech G502 HERO Gaming Mouse": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Logitech_G502.jpg/1280px-Logitech_G502.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Logitech_G502.jpg",
+    "author": "Tasye24",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Logitech MX Master 3S Wireless Mouse": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Logitech_MX_Master_3S_HS13.jpg/1280px-Logitech_MX_Master_3S_HS13.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Logitech_MX_Master_3S_HS13.jpg",
+    "author": "Hayden Schiff",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": true
+  },
+  "ASUS PRIME H610M-E D4 Motherboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/ASUS_PRIME_Z390-A_20190601.jpg/1280px-ASUS_PRIME_Z390-A_20190601.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ASUS_PRIME_Z390-A_20190601.jpg",
+    "author": "Solomon203",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "ASUS ROG STRIX B650E-I GAMING WIFI Motherboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/ZOTAC_Mini-ITX_Mainboard_%286301899694%29.jpg/1280px-ZOTAC_Mini-ITX_Mainboard_%286301899694%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ZOTAC_Mini-ITX_Mainboard_(6301899694).jpg",
+    "author": "VIA Gallery from Hsintien, Taiwan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "exact": false
+  },
+  "ASUS ROG STRIX X670E-E GAMING WIFI Motherboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Asus-ROG-Strix-Z390-F-Gaming-Motherboard_20201120_DSC6025.jpg/1280px-Asus-ROG-Strix-Z390-F-Gaming-Motherboard_20201120_DSC6025.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Asus-ROG-Strix-Z390-F-Gaming-Motherboard_20201120_DSC6025.jpg",
+    "author": "PantheraLeo1359531",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "ASUS ROG STRIX Z790-E GAMING WIFI II Motherboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg/1280px-2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg",
+    "author": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "ASUS TUF GAMING B650-PLUS WIFI Motherboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Asus_ROG_Strix_Z390-H_motherboard.JPG/1280px-Asus_ROG_Strix_Z390-H_motherboard.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Asus_ROG_Strix_Z390-H_motherboard.JPG",
+    "author": "MKFI",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "exact": false
+  },
+  "Gigabyte A620M GAMING X Motherboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Gigabyte_turbo_3d_motherboard.jpg/1280px-Gigabyte_turbo_3d_motherboard.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gigabyte_turbo_3d_motherboard.jpg",
+    "author": "Sridhar Rao",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Gigabyte B650M AORUS ELITE AX Motherboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Gigabyte_turbo_3d_motherboard.jpg/1280px-Gigabyte_turbo_3d_motherboard.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gigabyte_turbo_3d_motherboard.jpg",
+    "author": "Sridhar Rao",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Gigabyte B760 DS3H DDR4 Motherboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Gigabyte_turbo_3d_motherboard.jpg/1280px-Gigabyte_turbo_3d_motherboard.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Gigabyte_turbo_3d_motherboard.jpg",
+    "author": "Sridhar Rao",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "MSI MAG B650 TOMAHAWK WIFI Motherboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Motherboard_MSI_Trident_X_9th_20201120_DSC6186.jpg/1280px-Motherboard_MSI_Trident_X_9th_20201120_DSC6186.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Motherboard_MSI_Trident_X_9th_20201120_DSC6186.jpg",
+    "author": "PantheraLeo1359531",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "MSI PRO B760M-A DDR4 II Motherboard": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/MSI_X470_Gaming_Plus_Max_18509.jpg/1280px-MSI_X470_Gaming_Plus_Max_18509.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MSI_X470_Gaming_Plus_Max_18509.jpg",
+    "author": "Michael Wolf (Webseite)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "exact": false
+  },
+  "Apple iPhone 16": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Back_view_of_iPhone_16_Ultramarine.jpg/1280px-Back_view_of_iPhone_16_Ultramarine.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Back_view_of_iPhone_16_Ultramarine.jpg",
+    "author": "メイド理世",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Apple iPhone 17": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mist_Blue_iPhone_17.jpg/1280px-Mist_Blue_iPhone_17.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mist_Blue_iPhone_17.jpg",
+    "author": "Ahmad Ali Karim",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": true
+  },
+  "Apple iPhone 17 Pro": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/IPhone_17_Pro_%282025-12-28%29.jpg/1280px-IPhone_17_Pro_%282025-12-28%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_(2025-12-28).jpg",
+    "author": "Olgierd Rudak",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "exact": true
+  },
+  "Samsung Galaxy A16": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Samsung_Galaxy_A16_5G_2025.jpg/1280px-Samsung_Galaxy_A16_5G_2025.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A16_5G_2025.jpg",
+    "author": "Captainmorlypogi1959",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Samsung Galaxy A56 5G": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Samsung_Galaxy_A56_5G_2025.jpg/1280px-Samsung_Galaxy_A56_5G_2025.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A56_5G_2025.jpg",
+    "author": "Captainmorlypogi1959",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Samsung Galaxy S25": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Samsung_Galaxy_S25%2B.jpg/1280px-Samsung_Galaxy_S25%2B.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S25%2B.jpg",
+    "author": "Jakub CA",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  },
+  "Samsung Galaxy S25 Ultra": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Samsung_Galaxy_S25_Ultra.jpg/1280px-Samsung_Galaxy_S25_Ultra.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S25_Ultra.jpg",
+    "author": "Jakub CA",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": true
+  },
+  "Xiaomi 15": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Xiaomi_15_%282%29.jpg/1280px-Xiaomi_15_%282%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_15_(2).jpg",
+    "author": "茅野ふたば",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Xiaomi POCO X7 Pro": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Redmi_Note_14_Pro_%282%29.jpg/1280px-Redmi_Note_14_Pro_%282%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Redmi_Note_14_Pro_(2).jpg",
+    "author": "茅野ふたば",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Xiaomi Redmi Note 14 Pro 5G": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Redmi_Note_14_Pro_%282%29.jpg/1280px-Redmi_Note_14_Pro_%282%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Redmi_Note_14_Pro_(2).jpg",
+    "author": "茅野ふたば",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Samsung T7 Portable SSD USB 3.2": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_FRONT_SIDE.jpg/1280px-SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_FRONT_SIDE.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_FRONT_SIDE.jpg",
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": true
+  },
+  "Corsair CV550 550W 80 PLUS Bronze Power Supply": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Corsair_CX430.JPG/1280px-Corsair_CX430.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Corsair_CX430.JPG",
+    "author": "Santeri Viinamäki",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "exact": false
+  },
+  "Corsair RM1000x 1000W 80 PLUS Gold Power Supply": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Corsair_CX600M_3_2019-05-06.jpg/1280px-Corsair_CX600M_3_2019-05-06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Corsair_CX600M_3_2019-05-06.jpg",
+    "author": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Corsair RM750e 750W 80 PLUS Gold Power Supply": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Corsair_CX600M_2_2019-05-06.jpg/1280px-Corsair_CX600M_2_2019-05-06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Corsair_CX600M_2_2019-05-06.jpg",
+    "author": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Corsair RM850x 850W 80 PLUS Gold Power Supply": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Corsair_CX600M_3_2019-05-06.jpg/1280px-Corsair_CX600M_3_2019-05-06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Corsair_CX600M_3_2019-05-06.jpg",
+    "author": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Gigabyte UD750GM 750W 80 PLUS Gold Power Supply": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Corsair_CX600M_5_2019-05-06.jpg/1280px-Corsair_CX600M_5_2019-05-06.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Corsair_CX600M_5_2019-05-06.jpg",
+    "author": "FASTILY",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "MSI MAG A650BN 650W 80 PLUS Bronze Power Supply": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/MSI_ATX_desktop_power_supply_A750GF_%2851994134781%29.jpg/1280px-MSI_ATX_desktop_power_supply_A750GF_%2851994134781%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:MSI_ATX_desktop_power_supply_A750GF_(51994134781).jpg",
+    "author": "Chi Ho Chan from Hong Kong",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "exact": false
+  },
+  "Corsair Vengeance DDR5 6000MHz Desktop RAM": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg/1280px-2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg",
+    "author": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Corsair Vengeance LPX DDR4 3200MHz Desktop RAM": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/2014_Corsair_Vengeance_4GB%2C_1600MHz.jpg/1280px-2014_Corsair_Vengeance_4GB%2C_1600MHz.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2014_Corsair_Vengeance_4GB,_1600MHz.jpg",
+    "author": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Corsair Vengeance RGB PRO DDR4 3600MHz Desktop RAM": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Corsair_Vengeance_16GB_%288354711166%29.jpg/1280px-Corsair_Vengeance_16GB_%288354711166%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Corsair_Vengeance_16GB_(8354711166).jpg",
+    "author": "larsjuh",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "exact": false
+  },
+  "Kingston FURY Beast DDR4 3200MHz Desktop RAM": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/HyperX_Fury_4gb_DDR3.jpg/1280px-HyperX_Fury_4gb_DDR3.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:HyperX_Fury_4gb_DDR3.jpg",
+    "author": "Mr Yukio",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Kingston FURY Beast DDR5 5600MHz Desktop RAM": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg/1280px-Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_front_view.jpg",
+    "author": "ITEagle Europe - Sebastiaan Broekhoven",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "exact": false
+  },
+  "Kingston FURY Renegade RGB DDR5 6400MHz Desktop RAM": {
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg/1280px-HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg",
+    "author": "PantheraLeo1359531",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "exact": false
+  }
+}

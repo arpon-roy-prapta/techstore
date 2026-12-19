@@ -2,9 +2,15 @@
 
 // Big rotating banner at the top of the home page.
 // Slides change every 5 seconds; hovering pauses it; dots and arrows let the user choose.
+// Each slide shows a real product photo from our Cloudinary demo images
+// (credits in docs/IMAGE_CREDITS.md). next/image + lib/imageLoader.ts ask
+// Cloudinary for a small WebP/AVIF copy that fits the screen, so the banner stays fast.
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Cpu, Laptop, Smartphone } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+const CLOUDINARY = "https://res.cloudinary.com/gnslefgs/image/upload";
 
 const slides = [
   {
@@ -13,8 +19,10 @@ const slides = [
     text: "Pick parts slot by slot. We check socket, RAM, size and power compatibility for you.",
     cta: "Start building",
     href: "/pc-builder",
-    icon: Cpu,
+    image: `${CLOUDINARY}/v1797640710/techstore/seed/asus-rog-strix-geforce-rtx-4090-oc-24gb-graphics-card.jpg`,
+    alt: "ASUS ROG Strix GeForce RTX 4090 graphics card",
     bg: "from-blue-700 via-blue-600 to-indigo-600",
+    fade: "md:from-blue-600", // the photo fades into the slide colour on wide screens
   },
   {
     eyebrow: "New flagships",
@@ -22,8 +30,10 @@ const slides = [
     text: "Official warranty phones from trusted sellers, with cash on delivery.",
     cta: "Shop phones",
     href: "/products?category=phones",
-    icon: Smartphone,
+    image: `${CLOUDINARY}/v1797640803/techstore/seed/apple-iphone-17-pro.jpg`,
+    alt: "Apple iPhone 17 Pro",
     bg: "from-zinc-900 via-zinc-800 to-zinc-700",
+    fade: "md:from-zinc-800", // the photo fades into the slide colour on wide screens
   },
   {
     eyebrow: "Gaming laptops",
@@ -31,8 +41,10 @@ const slides = [
     text: "High refresh screens and RTX graphics from ASUS, Lenovo, MSI and HP.",
     cta: "Browse gaming laptops",
     href: "/products?category=gaming-laptops",
-    icon: Laptop,
+    image: `${CLOUDINARY}/v1797640692/techstore/seed/asus-rog-strix-g16-gaming-laptop.jpg`,
+    alt: "ASUS ROG Strix G16 gaming laptop",
     bg: "from-emerald-700 via-teal-600 to-cyan-600",
+    fade: "md:from-teal-600", // the photo fades into the slide colour on wide screens
   },
 ];
 
@@ -61,10 +73,26 @@ export default function HeroSlider() {
         {slides.map((s, i) => (
           <div
             key={s.title}
-            className={`flex min-h-[260px] w-full shrink-0 items-center bg-gradient-to-r ${s.bg} px-6 py-10 sm:min-h-[320px] sm:px-12`}
+            className={`relative flex min-h-[260px] w-full shrink-0 items-center bg-gradient-to-r ${s.bg} px-6 py-10 sm:min-h-[320px] sm:px-12`}
             aria-hidden={i !== index}
           >
-            <div className="max-w-xl text-white">
+            {/* Product photo: fills the whole slide on phones, the right half on wider screens */}
+            <div className="absolute inset-0 md:left-1/2">
+              <Image
+                src={s.image}
+                alt={s.alt}
+                fill
+                sizes="(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+                priority={i === 0} // the first slide is seen straight away, so load it first
+              />
+              {/* Darken the photo on phones so the text stays readable; fade its left edge on wide screens */}
+              <div
+                className={`absolute inset-0 bg-black/60 md:bg-transparent md:bg-gradient-to-r ${s.fade} md:via-transparent md:to-transparent`}
+              />
+            </div>
+
+            <div className="relative max-w-xl text-white">
               <p className="text-sm font-semibold uppercase tracking-wider text-white/70">{s.eyebrow}</p>
               <h2 className="mt-2 text-2xl font-bold leading-tight sm:text-4xl">{s.title}</h2>
               <p className="mt-3 text-sm text-white/80 sm:text-base">{s.text}</p>
@@ -76,7 +104,6 @@ export default function HeroSlider() {
                 {s.cta}
               </Link>
             </div>
-            <s.icon className="ml-auto hidden h-40 w-40 text-white/15 md:block" strokeWidth={1} />
           </div>
         ))}
       </div>

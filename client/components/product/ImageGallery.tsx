@@ -53,7 +53,8 @@ export default function ImageGallery({ images, title }: { images: Img[]; title: 
           src={image.url}
           alt={image.altText ?? title}
           fill
-          priority
+          preload // the main photo is the biggest thing on the page, so start downloading it early
+          fetchPriority="high"
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="object-contain transition-transform duration-150"
           style={zoomAt ? { transform: "scale(2)", transformOrigin: `${zoomAt.x}% ${zoomAt.y}%` } : undefined}

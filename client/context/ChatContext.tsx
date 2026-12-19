@@ -8,7 +8,10 @@
 // it open while they browse. The navbar badge (unread) is refreshed whenever
 // the server says a message arrived or was read.
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { io, type Socket } from "socket.io-client";
+// Only the TYPE is imported here. The socket.io library itself is loaded
+// on demand (see the effect below), so visitors who are not logged in never
+// download it and every page's JavaScript bundle stays smaller.
+import type { Socket } from "socket.io-client";
 import { useAuth } from "./AuthContext";
 import { api } from "@/lib/api";
 
@@ -40,26 +43,34 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!userId) return;
 
-    const s = io(SOCKET_URL, {
-      withCredentials: true, // send the login cookie (works on localhost)
-      // ...and a short-lived ticket, for when the cookie can't reach the API (production).
-      // This runs again on every reconnect, so the ticket is always fresh.
-      auth: (cb) => {
-        api<{ ticket: string }>("/chat/socket-ticket")
-          .then(({ ticket }) => cb({ ticket }))
-          .catch(() => cb({}));
-      },
+    let s: Socket | null = null;
+    let cancelled = false; // the user logged out before the library finished loading
+
+    // Download the socket.io library only now, when someone is logged in
+    import("socket.io-client").then(({ io }) => {
+      if (cancelled) return;
+      s = io(SOCKET_URL, {
+        withCredentials: true, // send the login cookie (works on localhost)
+        // ...and a short-lived ticket, for when the cookie can't reach the API (production).
+        // This runs again on every reconnect, so the ticket is always fresh.
+        auth: (cb) => {
+          api<{ ticket: string }>("/chat/socket-ticket")
+            .then(({ ticket }) => cb({ ticket }))
+            .catch(() => cb({}));
+        },
+      });
+
+      // Anything that may change the unread total -> ask the API for the new number
+      s.on("connect", refreshUnread);
+      s.on("message:new", refreshUnread);
+      s.on("conversation:read", refreshUnread);
+
+      setSocket(s);
     });
 
-    // Anything that may change the unread total -> ask the API for the new number
-    s.on("connect", refreshUnread);
-    s.on("message:new", refreshUnread);
-    s.on("conversation:read", refreshUnread);
-
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the socket is an outside connection we store once
-    setSocket(s);
     return () => {
-      s.disconnect();
+      cancelled = true;
+      s?.disconnect();
       setSocket(null);
       setUnread(0);
     };

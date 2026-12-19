@@ -84,7 +84,11 @@ export default function HeroSlider() {
                 fill
                 sizes="(min-width: 1280px) 640px, (min-width: 768px) 50vw, 100vw"
                 className="object-cover"
-                priority={i === 0} // the first slide is seen straight away, so load it first
+                // The first slide is seen straight away, so download it early and with high priority.
+                // The other slides load lazily, just before they slide in.
+                preload={i === 0}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                loading={i === 0 ? "eager" : "lazy"}
               />
               {/* Darken the photo on phones so the text stays readable; fade its left edge on wide screens */}
               <div

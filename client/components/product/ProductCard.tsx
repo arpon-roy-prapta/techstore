@@ -28,7 +28,8 @@ export default function ProductCard({ product, priority = false }: { product: Pr
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className={`object-cover transition group-hover:scale-105 ${product.stock === 0 ? "opacity-50" : ""}`}
-            priority={priority}
+            // The first cards on screen load straight away; the rest wait until the user scrolls near them
+            loading={priority ? "eager" : "lazy"}
           />
         )}
         {product.discountPercent > 0 && (
